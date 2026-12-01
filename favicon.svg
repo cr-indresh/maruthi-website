@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Maruthi Wood Beadings — "M" monogram over a beaded underline
+       Deep Espresso Walnut #1A120D · Burnished Brass #C59B6D -->
+  <rect width="64" height="64" fill="#1A120D"/>
+  <path d="M14 45 V19 L32 39 L50 19 V45" fill="none" stroke="#C59B6D" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="20" cy="54" r="2.8" fill="#C59B6D"/>
+  <circle cx="32" cy="54" r="2.8" fill="#C59B6D"/>
+  <circle cx="44" cy="54" r="2.8" fill="#C59B6D"/>
+</svg>

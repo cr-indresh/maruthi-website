@@ -1,0 +1,19 @@
+{
+  "name": "Maruthi Wood Beadings",
+  "short_name": "Maruthi Beadings",
+  "description": "Precision architectural wood beadings and custom timber moldings — kiln-dried, milled and finished in Bengaluru.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#16100C",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

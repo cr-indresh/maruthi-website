@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ============ CRAWLER GATE (mandatory for the admin portal) ============ -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Admin Portal — Maruthi Wood Beadings</title>
+  <meta name="description" content="Restricted workshop administration portal for Maruthi Wood Beadings.">
+  <meta name="theme-color" content="#16100C">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ============ TAILWIND (COMPILED STATIC BUILD — see README) ============ -->
+  <link rel="stylesheet" href="./tailwind.css">
+
+  <!-- ============ REAL PDF EXPORT ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #140E0B;
+      background: #F0EAE0;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #B88955; color: #FAF7F2; }
+    :focus-visible { outline: 2px solid #B88955; outline-offset: 3px; border-radius: 2px; }
+
+    /* Grid items default to min-width:auto — constrain to prevent narrow-screen blowout. */
+    .grid > * { min-width: 0; }
+
+    /* ---------- Buttons ---------- */
+    .btn-brass, .btn-dark, .btn-wa, .btn-danger, .btn-ghost, .btn-ghost-light, .btn-outline-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 0 24px; border-radius: 2px;
+      font-family: inherit; font-weight: 600; font-size: 14.5px; letter-spacing: 0.035em;
+      cursor: pointer; text-align: center;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-brass { background: #D4A974; color: #16100C; }
+    .btn-brass:hover { background: #C79A66; }
+    .btn-dark { background: #16100C; color: #FAF7F2; }
+    .btn-dark:hover { background: #2A1F16; }
+    .btn-wa { background: #1FA855; color: #FFFFFF; }
+    .btn-wa:hover { background: #178A44; }
+    .btn-danger { background: #B3402A; color: #FFFFFF; }
+    .btn-danger:hover { background: #96341F; }
+    .btn-ghost { border: 1px solid rgba(20,14,11,0.25); color: #140E0B; background: transparent; }
+    .btn-ghost:hover { border-color: #B88955; color: #B88955; }
+    .btn-ghost.danger { border-color: rgba(179,64,42,0.4); color: #B3402A; }
+    .btn-ghost.danger:hover { border-color: #B3402A; background: rgba(179,64,42,0.06); }
+    .btn-ghost-light { border: 1px solid rgba(250,247,242,0.28); color: #FAF7F2; background: transparent; min-height: 44px; font-size: 13px; }
+    .btn-ghost-light:hover { background: rgba(250,247,242,0.1); border-color: rgba(212,169,116,0.6); color: #D4A974; }
+    .btn-outline-dark { border: 1px solid rgba(20,14,11,0.3); color: #140E0B; background: transparent; }
+    .btn-outline-dark:hover { background: #140E0B; color: #FAF7F2; border-color: #140E0B; }
+    .btn-brass:active, .btn-dark:active, .btn-wa:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: 0.55; pointer-events: none; }
+
+    /* ---------- Section rules ---------- */
+    .section-rule { display: flex; align-items: center; gap: 14px; }
+    .section-rule .num { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; color: #7A5226; }
+    .section-rule .label { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(20,14,11,0.95); }
+    .section-rule .line { flex: 1; height: 1px; background: rgba(20,14,11,0.14); }
+
+    /* ---------- Forms ---------- */
+    .field-label {
+      display: block; margin-bottom: 7px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.13em;
+      text-transform: uppercase; color: #140E0B;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%; min-height: 50px; border-radius: 2px;
+      border: 1px solid rgba(20,14,11,0.22); background: #FAF7F2; color: #140E0B;
+      font-family: inherit; font-size: 16px; line-height: 1.5; padding: 10px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      -webkit-appearance: none; appearance: none;
+    }
+    .field-select {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%233D2F26' stroke-width='1.8'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+    }
+    .field-textarea { min-height: 120px; resize: vertical; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none; border-color: #B88955; background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(184,137,85,0.18);
+    }
+    .field-input.invalid { border-color: #B3402A; background: #FBF1EE; }
+    .field-error { margin-top: 6px; font-size: 13px; font-weight: 500; color: #B3402A; }
+    /* Keep the ivory field colour when the browser autofills — Chrome paints
+       its own pale blue over the box otherwise. */
+    .field-input:-webkit-autofill, .field-input:-webkit-autofill:hover, .field-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 60px #FAF7F2 inset;
+      -webkit-text-fill-color: #140E0B;
+      caret-color: #140E0B;
+    }
+    /* Number fields: hide the spinner arrows — they clipped the last digit
+       inside the narrow Basic Price / Quantity boxes. */
+    .field-input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-input[type="number"]::-webkit-outer-spin-button,
+    .field-input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    /* ---------- PIN lock ---------- */
+    @keyframes mwbShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); } 40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); } 80% { transform: translateX(4px); }
+    }
+    .shake { animation: mwbShake 0.42s ease; }
+
+    /* ---------- Tabs ---------- */
+    .tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 56px; padding: 0 18px; width: 100%;
+      font-family: inherit; font-weight: 600; font-size: 14.5px; letter-spacing: 0.05em;
+      color: rgba(250,247,242,0.86); background: transparent; border: 0; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .tab-btn:hover { color: #FAF7F2; }
+    .tab-btn.active { color: #D4A974; border-bottom-color: #D4A974; background: rgba(212,169,116,0.07); }
+
+    /* ---------- Small-screen header & tabs (cascade-safe overrides) ----------
+       On phones the two header actions collapse to square icon-only buttons so
+       the workshop wordmark keeps its full room (fixes the overlap/truncation),
+       and the section tabs switch to short labels. All full-size styles return
+       from md (768px) up — matching where the header grows to 74px. The wordmark
+       sizes are custom classes because those arbitrary Tailwind values are not
+       all present in the compiled build; these rules load after tailwind.css so
+       the cascade is ours. */
+    @media (max-width: 767.98px) {
+      .hd-btn { width: 44px; min-width: 44px; padding-left: 0; padding-right: 0; }
+      .hd-title { font-size: 12px; letter-spacing: 0.12em; }
+      .hd-sub { font-size: 9.5px; letter-spacing: 0.26em; }
+    }
+    .hd-btn-label { display: none; }
+    .tab-label-full { display: none; }
+    @media (min-width: 768px) {
+      .hd-btn-label { display: inline; }
+      .tab-label-full { display: inline; }
+      .tab-label-short { display: none; }
+      .hd-title { font-size: 14.5px; letter-spacing: 0.16em; }
+      .hd-sub { font-size: 10.5px; letter-spacing: 0.3em; }
+    }
+
+    /* ---------- Human-friendly invoice helpers ---------- */
+    .step-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
+      color: #140E0B; background: rgba(184,137,85,0.14); border: 1px solid rgba(20,14,11,0.35);
+      padding: 5px 12px; text-transform: uppercase;
+    }
+    .field-help { margin-top: 7px; font-size: 13px; line-height: 1.7; color: #241A12; }
+    /* Dark admin text — every piece of writing on this page (lock screen,
+       form, gallery, modals) is near-black espresso; gold accents are
+       deepened to bronze. admin.html is a standalone file, so these
+       overrides touch nothing but this page. */
+    .text-umber { color: #140E0B; }
+    .text-umber\/60 { color: rgba(20,14,11,0.92); }
+    .text-umber\/70 { color: rgba(20,14,11,0.93); }
+    .text-umber\/75 { color: rgba(20,14,11,0.94); }
+    .text-umber\/80 { color: rgba(20,14,11,0.95); }
+    .text-umber\/85 { color: rgba(20,14,11,0.96); }
+    .text-brass { color: #7A5226; }
+    .field-input::placeholder, .field-textarea::placeholder { color: rgba(20,14,11,0.82); }
+    /* GST — the three book taxes (IGST / SGST / CGST) side by side, each
+       one add-or-zero-able, same as the lines printed in the paper book. */
+    .tax-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .tax-head .field-label { margin-bottom: 0; }
+    .tax-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .tax-mini { letter-spacing: 0.1em; }
+    .tax-zero-btn {
+      background: none; border: none; padding: 0; cursor: pointer;
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      color: #B3402A; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .tax-zero-btn:hover { color: #96341F; }
+    /* Kannada hints get their own webfont — device fallback fonts can smear
+       the conjuncts over the surrounding words. The weight is carried by the
+       loaded font so the browser never synthesises a heavier stroke. */
+    .kn {
+      font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; line-height: 1.9;
+    }
+    /* Action buttons: a wrapping flex row — they can never spill outside the
+       card, whatever the column width (the old fixed 4-track grid did). */
+    .inv-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .inv-actions > button { flex: 1 1 210px; min-width: 0; }
+    @media (max-width: 459.98px) { .inv-actions > button { flex-basis: 100%; } }
+    .btn-mini {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 0 14px; border-radius: 2px;
+      font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-mini.wa { background: #1FA855; color: #FFFFFF; }
+    .btn-mini.wa:hover { background: #178A44; }
+    .btn-mini.ghost { border: 1px solid rgba(20,14,11,0.25); color: #140E0B; background: transparent; }
+    .btn-mini.ghost:hover { border-color: #B88955; color: #B88955; }
+    .btn-mini.del { border: 1px solid rgba(179,64,42,0.4); color: #B3402A; background: transparent; }
+    .btn-mini.del:hover { border-color: #B3402A; background: rgba(179,64,42,0.06); }
+
+    /* ---------- Saved-invoice history ----------
+       A compact ledger of every invoice kept on this device. Stacked cards on
+       phones, a proper ledger table from md (768px) up. */
+    .hist-scroll { max-height: 440px; overflow-y: auto; border: 1px solid rgba(20,14,11,0.12); background: #FAF7F2; }
+    .hist-head, .hist-row { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: center; }
+    .hist-head {
+      background: #140E0B; color: #FAF7F2; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase; padding: 11px 16px;
+    }
+    .hist-row { background: #FFFFFF; border-bottom: 1px solid rgba(20,14,11,0.1); padding: 14px 16px; }
+    .hist-row:last-child { border-bottom: 0; }
+    .hist-no { font-weight: 700; color: #140E0B; font-size: 14.5px; }
+    .hist-date, .hist-cust { color: #241A12; font-size: 14px; }
+    .hist-total { font-weight: 700; color: #140E0B; font-size: 15.5px; }
+    .hist-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hist-label {
+      display: inline-block; margin-right: 8px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #241A12;
+    }
+    @media (max-width: 767.98px) { .hist-head { display: none; } }
+    @media (min-width: 768px) {
+      .hist-head, .hist-row { grid-template-columns: 130px 115px 1fr 130px auto; gap: 12px; }
+      .hist-label { display: none; }
+      .hist-actions { justify-content: flex-end; }
+    }
+
+    /* ---------- Toasts ---------- */
+    #toast-root {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      z-index: 130; display: flex; flex-direction: column; gap: 10px; align-items: center;
+      width: calc(100% - 40px); max-width: 500px; pointer-events: none;
+    }
+    .toast {
+      background: #16100C; color: #FAF7F2; font-size: 15px; font-weight: 500;
+      padding: 14px 20px; border-radius: 4px; border: 1px solid rgba(212,169,116,0.4);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35); text-align: center;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+
+    /* ---------- Tax invoice paper — exact digital replica of the firm's
+       printed GST bill book (blue frame, printed labels, "pen" entries).
+       All sizes are plain px so the sheet renders identically on screen,
+       in the PDF capture (800px) and in print (A4). Colors are hex only
+       so html2canvas can rasterise them faithfully. ---------- */
+    .inv-h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 27px; color: #140E0B; line-height: 1.15; }
+    .inv-paper { padding: 10px; margin-bottom: 12px; }
+    @media (min-width: 768px) { .inv-paper { padding: 16px; } }
+    #invoice-printable { overflow-x: auto; }
+    .tinv {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      background: #FFFFFF; color: #000000;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13px; line-height: 1.35;
+      border: 2px solid #5F6EC0;
+      min-width: 680px;
+    }
+    /* On large screens the preview column is wide enough — show the whole
+       sheet without horizontal scrolling; phones/tablets keep 680px. */
+    @media (min-width: 1280px) { .tinv { min-width: 0; } }
+    .tinv p, .tinv td, .tinv th { margin: 0; }
+    .tinv-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .tinv-table td, .tinv-table th { border: 1px solid #5F6EC0; padding: 4px 8px; vertical-align: middle; overflow: hidden; }
+    .tinv-label {
+      font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.02em; color: #000000; white-space: nowrap;
+    }
+    .tinv-bar {
+      background: #7D8CD0; color: #FFFFFF;
+      font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.05em; text-align: center; padding: 5px 8px !important;
+    }
+    .tinv-fill { background: #CCD3EE; }
+    .tinv-ink {
+      font-family: 'Kalam', 'Segoe Print', cursive;
+      color: #000000; font-size: 14px; line-height: 1.3;
+    }
+    .tinv-num { text-align: right; white-space: nowrap; }
+    .tinv-center { text-align: center; }
+    .tinv-head { position: relative; text-align: center; padding: 10px 12px 6px; }
+    .tinv-logo { position: absolute; left: 12px; top: 8px; width: 44px; height: auto; }
+    .tinv-tax { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.38em; color: #000000; }
+    .tinv-name { font-size: 29px; font-weight: 700; color: #000000; letter-spacing: 0.02em; margin-top: 1px !important; }
+    .tinv-tag { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #000000; letter-spacing: 0.04em; }
+    .tinv-mob { position: absolute; right: 12px; top: 8px; font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; color: #000000; }
+    .tinv-addr {
+      font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 700; color: #000000;
+      border-top: 1px solid #5F6EC0; border-bottom: 1px solid #5F6EC0;
+      margin-top: 6px !important; padding: 3px 4px; text-align: center;
+    }
+    .tinv-orig { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; color: #000000; padding: 3px 0; text-align: center; }
+    .tinv-code { display: inline-block; min-width: 44px; border: 1px solid #5F6EC0; text-align: center; padding: 0 6px; }
+    .tinv-rows td { height: 26px; }
+    .tinv-rows .tinv-ink { font-size: 13.5px; }
+    .tinv-words-cell { padding: 6px 10px !important; }
+    .tinv-words { min-height: 86px; display: flex; align-items: center; }
+    .tinv-cert { vertical-align: top; text-align: center; padding: 6px 8px !important; }
+    .tinv-cert p { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; color: #000000; margin-bottom: 2px !important; }
+    .tinv-sign-space { height: 34px; }
+    .tinv-sign {
+      font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; color: #000000;
+      border-top: 1px solid #5F6EC0; display: inline-block; padding-top: 2px;
+    }
+    .tinv-stat-box {
+      border: 1px solid #5F6EC0; margin: 6px; padding: 6px 10px;
+      font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700;
+      color: #000000; line-height: 1.8;
+    }
+    /* Compact mode — many item rows still keep the bill on one A4 page */
+    .tinv.tinv-compact td, .tinv.tinv-compact th { padding-top: 2px; padding-bottom: 2px; }
+    .tinv.tinv-compact .tinv-rows td { height: 21px; }
+    .tinv.tinv-compact .tinv-name { font-size: 25px; }
+    .tinv.tinv-compact .tinv-words { min-height: 64px; }
+
+    /* ---------- Invoice form: line-item rows (plain CSS — the compiled
+       Tailwind build does not contain these col-span utilities).
+       Phones and the xl two-column layout stack the fields in pairs so
+       every value — including the 8-digit HSN code — stays fully visible;
+       the mid range (768–1279px, single wide card) keeps them on one line:
+       Description 3 · HSN 2 · Price 2 · Qty 2 · Taxable 3, with the delete
+       button floated into the card's top-right corner. */
+    .inv-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    .inv-row > * { min-width: 0; }
+    /* igc-full stays FIRST: the span helpers inside the media query must be
+       able to override it in the one-line range, while in the stacked range
+       (phones + xl two-column) it wins and gives the Description the full row. */
+    .inv-row .igc-full { grid-column: 1 / -1; }
+    .inv-row .igc-del { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+    .inv-row-total {
+      min-height: 50px; display: flex; align-items: center; justify-content: flex-end;
+      font-weight: 600; font-size: 15px; color: #140E0B; padding: 0 4px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .inv-custom { margin-top: 8px; }
+    .ta-short { min-height: 76px; }
+    .inv-row-del {
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(20,14,11,0.2); color: #241A12; background: #FFFFFF;
+      cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .inv-row-del:hover { border-color: #B3402A; color: #B3402A; }
+    @media (min-width: 768px) and (max-width: 1279.98px) {
+      .inv-row { grid-template-columns: repeat(12, 1fr); gap: 10px; }
+      .inv-row .igc-3 { grid-column: span 3; }
+      .inv-row .igc-2 { grid-column: span 2; }
+      .inv-row .igc-del { position: absolute; top: 9px; right: 9px; }
+    }
+
+    /* ---------- Print: ONLY the A4 tax invoice. The Print button lifts
+       #invoice-printable out of the app shell into <body> and sets
+       body.printing — everything else is display:none, so no blank
+       pages trail behind the sheet (the old visibility trick did). ---------- */
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      body.printing { background: #FFFFFF !important; }
+      body.printing > *:not(#invoice-printable) { display: none !important; }
+      body.printing #invoice-printable {
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing #invoice-printable .inv-paper {
+        border: none !important; box-shadow: none !important;
+        max-width: none !important; padding: 0 !important; margin-bottom: 0 !important;
+      }
+      body.printing .tinv { min-width: 0 !important; }
+    }
+
+    /* ---------- PDF capture helpers ----------
+       html2pdf never photographs the on-screen sheet directly — it clones
+       #invoice-printable into its own .html2pdf__container (198 mm wide,
+       centred with margin:auto inside a fixed overlay) and captures that
+       clone. The centring made the crop origin depend on the viewport
+       width, and page scroll shifted it vertically — the PDF came out
+       moved left with the logo and first column cut off. Pin the
+       container to the document's top-left and keep the clone plain (no
+       border, shadow, padding) and the crop can never miss — on any
+       device, at any scroll position, in any viewport. */
+    .html2pdf__container { left: 0 !important; right: auto !important; top: 0 !important; margin: 0 !important; }
+    #invoice-printable.capturing { position: static !important; width: auto !important; max-width: none !important; margin: 0 !important; overflow: visible !important; background: #FFFFFF; }
+    #invoice-printable.capturing .inv-paper { border: none !important; box-shadow: none !important; padding: 0 !important; margin-bottom: 0 !important; }
+    #invoice-printable.capturing .tinv { min-width: 0 !important; }
+    #pdf-veil { position: fixed; inset: 0; z-index: 115; background: rgba(15,10,7,0.9); display: flex; align-items: center; justify-content: center; }
+    #pdf-veil.hidden { display: none !important; }
+    .veil-spin { width: 44px; height: 44px; border-radius: 9999px; border: 3px solid rgba(212,169,116,0.25); border-top-color: #D4A974; animation: mwbSpin 0.8s linear infinite; }
+    @keyframes mwbSpin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shake { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-sand text-espresso font-sans">
+
+  <!-- ================================================================
+       PIN LOCK SCREEN
+  ================================================================= -->
+  <div id="lock-screen" class="min-h-screen flex items-center justify-center px-5 py-12">
+    <div class="w-full max-w-md">
+      <div class="bg-white border border-espresso/12 shadow-plate p-8 sm:p-10 text-center">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" class="mx-auto" aria-hidden="true">
+          <path d="M14 45 V19 L32 39 L50 19 V45" stroke="#B88955" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="20" cy="54" r="2.7" fill="#B88955"/>
+          <circle cx="32" cy="54" r="2.7" fill="#B88955"/>
+          <circle cx="44" cy="54" r="2.7" fill="#B88955"/>
+        </svg>
+        <h1 class="mt-5 font-display font-bold text-espresso text-4xl">Admin Portal</h1>
+        <p class="mt-2 text-umber text-[16px]">Maruthi Wood Beadings — workshop management</p>
+
+        <div id="pin-error" class="hidden mt-6 bg-[#FBF1EE] border border-danger/30 text-danger text-[14.5px] font-medium px-4 py-3">
+          Incorrect PIN — please try again.
+        </div>
+
+        <div class="mt-7 text-left">
+          <label class="field-label !text-center" for="pin-input">Access PIN</label>
+          <div class="relative">
+            <input id="pin-input" type="password" class="field-input text-center tracking-[0.35em] !pr-14" placeholder="••••••••" autocomplete="off">
+            <button id="pin-toggle" type="button" class="absolute right-1.5 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center text-umber/60 hover:text-espresso" aria-label="Show PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="unlock-btn" type="button" class="btn-dark w-full mt-5">Unlock Admin Portal</button>
+
+        <p class="mt-4 text-[13.5px] text-umber/70">The PIN is private to the workshop — it can be changed in <span class="font-semibold text-umber">admin.html</span> (line <span class="font-semibold text-umber">var PIN = …</span>).</p>
+
+        <a href="index.html" class="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-brass hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to public site
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       ADMIN SHELL (revealed after unlock)
+  ================================================================= -->
+  <div id="admin-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Header + tabs -->
+    <header class="bg-timber text-pearl sticky top-0 z-40 shadow-plate">
+      <div class="mx-auto max-w-6xl px-5 md:px-8">
+        <div class="flex items-center justify-between h-16 md:h-[74px] gap-2.5 sm:gap-4 min-w-0">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <svg width="30" height="30" viewBox="0 0 64 64" fill="none" class="flex-none" aria-hidden="true">
+              <path d="M14 45 V19 L32 39 L50 19 V45" stroke="#D4A974" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="20" cy="54" r="2.7" fill="#D4A974"/>
+              <circle cx="32" cy="54" r="2.7" fill="#D4A974"/>
+              <circle cx="44" cy="54" r="2.7" fill="#D4A974"/>
+            </svg>
+            <div class="min-w-0">
+              <p class="hd-title font-bold truncate">MARUTHI WOOD BEADINGS</p>
+              <p class="hd-sub text-brass-bright mt-0.5 truncate">ADMIN PORTAL · v2.3</p>
+            </div>
+          </div>
+          <!-- On phones both actions are square icon-only buttons (see .hd-btn
+               in the style block) so this row never overflows or truncates the
+               wordmark; the text labels return from md (768px) up. -->
+          <div class="flex items-center gap-2 sm:gap-2.5 flex-none">
+            <a href="index.html" target="_blank" rel="noopener" class="btn-ghost-light hd-btn" aria-label="View Live Site — opens the public site in a new tab">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              <span class="hd-btn-label">View Live Site</span>
+            </a>
+            <button id="lock-btn" type="button" class="btn-ghost-light hd-btn" aria-label="Lock Session — require the PIN again">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span class="hd-btn-label">Lock Session</span>
+            </button>
+          </div>
+        </div>
+        <!-- Invoice Generator is the everyday tool, so it leads. Phones get
+             short labels; full names return from sm (640px) up. -->
+        <nav class="grid grid-cols-2" aria-label="Admin sections">
+          <button id="tab-btn-invoice" type="button" class="tab-btn active" aria-controls="panel-invoice" aria-selected="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+            <span class="tab-label-short">Invoice</span>
+            <span class="tab-label-full">Invoice Generator</span>
+          </button>
+          <button id="tab-btn-gallery" type="button" class="tab-btn" aria-controls="panel-gallery" aria-selected="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+            <span class="tab-label-short">Gallery</span>
+            <span class="tab-label-full">Beading Gallery Manager</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ================================================================
+           TAB 2 — BEADING GALLERY MANAGER
+      ================================================================= -->
+      <section id="panel-gallery" class="hidden py-10 md:py-14">
+        <div class="mx-auto max-w-6xl px-5 md:px-8">
+          <header>
+            <div class="section-rule">
+              <span class="num">02</span>
+              <span class="label">Gallery Manager</span>
+              <span class="line"></span>
+            </div>
+            <h2 class="mt-4 font-display font-bold text-espresso text-4xl md:text-[2.75rem] leading-[1.1]">Upload &amp; manage beading photos.</h2>
+            <p class="mt-3 max-w-2xl text-umber text-[16.5px] leading-relaxed">
+              Photos and descriptions saved here appear on the public landing page immediately —
+              on this device and any other tab where it is open.
+            </p>
+          </header>
+
+          <div class="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Add / edit form -->
+            <form id="gallery-form" class="lg:col-span-5 bg-white border border-espresso/10 p-6 sm:p-8 lg:sticky lg:top-40" novalidate>
+              <h3 id="form-title" class="inv-h3">Add a Beading Photo</h3>
+
+              <!-- Dropzone -->
+              <div id="dropzone" class="mt-6 border-2 border-dashed border-espresso/25 bg-sand/60 hover:border-brass transition-colors cursor-pointer" role="button" tabindex="0" aria-label="Choose a beading photo from camera or gallery">
+                <input type="file" id="photo-input" accept="image/*" class="hidden">
+                <div class="px-6 py-10 text-center">
+                  <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B88955" stroke-width="1.5" class="mx-auto" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                  <p class="mt-3 font-semibold text-espresso text-[16px]">Tap to choose a photo</p>
+                  <p class="mt-1.5 text-[13.5px] text-umber/75 leading-relaxed">Camera or gallery · large phone photos are compressed automatically to 1200&nbsp;px</p>
+                </div>
+              </div>
+
+              <!-- Preview -->
+              <div id="photo-preview" class="hidden mt-4 border border-espresso/12 bg-white">
+                <div class="relative aspect-[4/3] bg-sand">
+                  <img id="preview-img" class="w-full h-full object-cover" alt="Selected beading photo preview">
+                  <button id="photo-remove" type="button" class="absolute top-2.5 right-2.5 h-11 w-11 flex items-center justify-center bg-timber/85 text-pearl border border-pearl/25" aria-label="Remove selected photo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <p id="photo-meta" class="px-4 py-3 text-[13.5px] text-umber/80"></p>
+              </div>
+
+              <!-- URL mode -->
+              <div class="mt-5">
+                <button type="button" id="url-mode-toggle" class="text-[14px] font-semibold text-brass hover:underline">Or paste an image URL instead</button>
+                <div id="url-mode" class="hidden mt-3 flex flex-col sm:flex-row gap-2.5">
+                  <input id="photo-url" type="url" class="field-input flex-1" placeholder="https://example.com/beading-photo.jpg" aria-label="Image URL">
+                  <button type="button" id="url-load" class="btn-outline-dark !px-6">Load</button>
+                </div>
+                <p id="url-error" class="field-error hidden"></p>
+              </div>
+
+              <div class="field mt-6">
+                <label class="field-label" for="g-title">Beading Title</label>
+                <input id="g-title" class="field-input" type="text" placeholder="e.g. Classic Half-Round Teak Beading" maxlength="80">
+              </div>
+
+              <div class="field mt-5">
+                <label class="field-label" for="g-desc">Description</label>
+                <textarea id="g-desc" class="field-textarea" placeholder="Wood type, finish, and where it is used — e.g. Kiln-dried Burma teak half-round molding ideal for flush door panels, glass frames, and wall wainscoting."></textarea>
+              </div>
+
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <button type="submit" id="g-save" class="btn-brass flex-1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                  <span id="g-save-label">Save to Gallery</span>
+                </button>
+                <button type="button" id="g-cancel" class="btn-ghost hidden">Cancel Edit</button>
+              </div>
+            </form>
+
+            <!-- Management list -->
+            <div class="lg:col-span-7">
+              <div class="flex items-start justify-between gap-4 flex-wrap">
+                <div>
+                  <h3 class="inv-h3">Published Photos <span id="g-count" class="align-middle text-[13px] font-sans font-semibold tracking-[0.14em] text-brass ml-1"></span></h3>
+                  <p id="storage-meter" class="mt-1.5 text-[13.5px] text-umber/70"></p>
+                </div>
+                <button id="restore-defaults" type="button" class="btn-ghost">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  Restore Default Sample Photos
+                </button>
+              </div>
+
+              <div id="gallery-list" class="mt-7 grid gap-5"></div>
+
+              <div id="gallery-empty" class="hidden mt-7 border border-dashed border-espresso/25 bg-white/70 px-6 py-14 text-center">
+                <p class="font-display font-semibold text-espresso text-2xl">No photos published yet.</p>
+                <p class="mt-2 text-umber text-[16px]">Upload your first beading photograph using the form — or restore the sample set.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 1 — INVOICE GENERATOR (default, everyday tool)
+      ================================================================= -->
+      <!-- ================================================================
+           TAB 1 — TAX INVOICE GENERATOR (default, everyday tool).
+           An exact digital copy of the firm's printed GST bill book:
+           same blue frame, same boxes, IGST/SGST/CGST rows, amount in
+           words and the statutory box. Share / print / download ready.
+      ================================================================= -->
+      <section id="panel-invoice" class="py-10 md:py-14">
+        <div class="mx-auto max-w-6xl px-5 md:px-8">
+          <header>
+            <div class="section-rule">
+              <span class="num">01</span>
+              <span class="label">Tax Invoice Generator</span>
+              <span class="line"></span>
+            </div>
+            <h2 class="mt-4 font-display font-bold text-espresso text-4xl md:text-[2.75rem] leading-[1.1]">Your bill book — now on the phone.</h2>
+            <p class="mt-3 max-w-2xl text-umber text-[16.5px] leading-relaxed">
+              Fill the same boxes you write in the paper book — bill number, customer, GSTIN, items with
+              basic price and quantity. GST, the grand total and the amount in words are written for you.
+              Then share it on WhatsApp, print it, or download the PDF.
+            </p>
+          </header>
+
+          <div class="mt-10 grid xl:grid-cols-2 gap-8 xl:gap-10 items-start">
+            <!-- Controls -->
+            <div class="space-y-6">
+
+              <!-- STEP 1 — bill details -->
+              <div class="bg-white border border-espresso/10 p-6 sm:p-7">
+                <p class="step-badge">Step 1 of 3</p>
+                <h3 class="inv-h3 mt-3">Bill number &amp; dates</h3>
+                <p class="field-help">The same boxes as the top of your paper bill. <span class="font-semibold text-espresso kn">ಬಿಲ್ ನಂಬರ್ ಮತ್ತು ದಿನಾಂಕ.</span></p>
+                <div class="mt-5 grid sm:grid-cols-2 gap-5">
+                  <div class="field">
+                    <label class="field-label" for="inv-no-input">Invoice No.</label>
+                    <div class="flex gap-2">
+                      <input id="inv-no-input" class="field-input flex-1" type="text" inputmode="numeric" spellcheck="false" aria-label="Invoice number">
+                      <button id="inv-new-btn" type="button" class="btn-outline-dark !px-4" aria-label="Get the next invoice number" title="Get the next invoice number">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                    </div>
+                    <p class="field-help">Tap the ↻ button for the next free number.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="inv-date-input">Invoice Date</label>
+                    <input id="inv-date-input" class="field-input" type="date">
+                    <p class="field-help">Today's date is already filled in.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="inv-po-input">PO No. <span style="text-transform:none;letter-spacing:0.02em;color:rgba(20,14,11,0.82)">(optional)</span></label>
+                    <input id="inv-po-input" class="field-input" type="text" spellcheck="false" placeholder="e.g. PO-NDB-2427-008329">
+                    <p class="field-help">Only if the customer gave a PO number.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="inv-supply-input">Date of Supply</label>
+                    <input id="inv-supply-input" class="field-input" type="date">
+                    <p class="field-help">Same as the bill date — change only if the goods went on a different day.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="inv-reverse-charge">Reverse Charge (Y/N)</label>
+                    <select id="inv-reverse-charge" class="field-select">
+                      <option value="N" selected>N</option>
+                      <option value="Y">Y</option>
+                    </select>
+                    <p class="field-help">Keep it on N for normal bills.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="inv-place-input">Place of Supply</label>
+                    <input id="inv-place-input" class="field-input" type="text" placeholder="Writes itself from the customer's state">
+                    <p class="field-help">Filled automatically when you pick the customer's state — you can still edit it.</p>
+                  </div>
+                </div>
+                <div class="field mt-5">
+                  <div class="tax-head">
+                    <span class="field-label">GST — the same three lines as your book</span>
+                    <button id="inv-notax" type="button" class="tax-zero-btn">No GST bill? Zero all three</button>
+                  </div>
+                  <div class="tax-grid">
+                    <div>
+                      <label class="field-label tax-mini" for="inv-igst-rate">IGST</label>
+                      <select id="inv-igst-rate" class="field-select" aria-label="IGST rate — add or zero">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="12">12%</option>
+                        <option value="18" selected>18%</option>
+                        <option value="28">28%</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label tax-mini" for="inv-sgst-rate">SGST</label>
+                      <select id="inv-sgst-rate" class="field-select" aria-label="SGST rate — add or zero">
+                        <option value="0">0%</option>
+                        <option value="2.5">2.5%</option>
+                        <option value="6">6%</option>
+                        <option value="9" selected>9%</option>
+                        <option value="14">14%</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label tax-mini" for="inv-cgst-rate">CGST</label>
+                      <select id="inv-cgst-rate" class="field-select" aria-label="CGST rate — add or zero">
+                        <option value="0">0%</option>
+                        <option value="2.5">2.5%</option>
+                        <option value="6">6%</option>
+                        <option value="9" selected>9%</option>
+                        <option value="14">14%</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="field-help">They fill by themselves from the customer's State — Karnataka: SGST 9% + CGST 9%, other States: IGST 18%. Change or zero any of them for a special bill. <span class="font-semibold text-espresso kn">ಬೇಕಾದರೆ ಬದಲಾಯಿಸಿ, ಬೇಡವಾದರೆ ಸೊನ್ನೆ ಮಾಡಿ.</span></p>
+                </div>
+              </div>
+
+              <!-- STEP 2 — customer (Bill to Party) -->
+              <div class="bg-white border border-espresso/10 p-6 sm:p-7">
+                <p class="step-badge">Step 2 of 3</p>
+                <h3 class="inv-h3 mt-3">Bill to Party — the customer</h3>
+                <p class="field-help">The name is all you need to start. <span class="font-semibold text-espresso kn">ಗ್ರಾಹಕರ ಹೆಸರು.</span> The WhatsApp number is only for sending — it is not printed on the bill.</p>
+                <div class="mt-5 grid sm:grid-cols-2 gap-5">
+                  <div class="field">
+                    <label class="field-label" for="cust-name">Customer Name</label>
+                    <input id="cust-name" class="field-input" type="text" placeholder="e.g. Exotic Innovations Pvt. Ltd.">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cust-phone">Customer WhatsApp (for sending)</label>
+                    <input id="cust-phone" class="field-input" type="tel" inputmode="numeric" placeholder="e.g. 98450 12345">
+                    <p class="field-help">Just the number — 10 digits is fine, 91 is added automatically.</p>
+                  </div>
+                </div>
+                <div class="field mt-5">
+                  <label class="field-label" for="cust-address">Address <span style="text-transform:none;letter-spacing:0.02em;color:rgba(20,14,11,0.82)">(optional)</span></label>
+                  <textarea id="cust-address" class="field-textarea ta-short" rows="2" placeholder="e.g. Plot No. 280, KIADB Industrial Area, Narasapura, Kolar"></textarea>
+                </div>
+                <div class="mt-5 grid sm:grid-cols-2 gap-5">
+                  <div class="field">
+                    <label class="field-label" for="cust-gstin">Customer GSTIN <span style="text-transform:none;letter-spacing:0.02em;color:rgba(20,14,11,0.82)">(optional)</span></label>
+                    <input id="cust-gstin" class="field-input" type="text" spellcheck="false" placeholder="e.g. 29AADCE0325N1ZK">
+                    <p class="field-help">The customer's GST number — printed on the bill if you type it.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cust-pin">PIN Code <span style="text-transform:none;letter-spacing:0.02em;color:rgba(20,14,11,0.82)">(optional)</span></label>
+                    <input id="cust-pin" class="field-input" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 562123">
+                    <p class="field-help">Printed in the small “Code” box on the bill.</p>
+                  </div>
+                </div>
+                <div class="field mt-5">
+                  <label class="field-label" for="cust-state">Customer State</label>
+                  <select id="cust-state" class="field-select">
+                    <option value="01" data-name="Jammu &amp; Kashmir">Jammu &amp; Kashmir (01)</option>
+                    <option value="02" data-name="Himachal Pradesh">Himachal Pradesh (02)</option>
+                    <option value="03" data-name="Punjab">Punjab (03)</option>
+                    <option value="04" data-name="Chandigarh">Chandigarh (04)</option>
+                    <option value="05" data-name="Uttarakhand">Uttarakhand (05)</option>
+                    <option value="06" data-name="Haryana">Haryana (06)</option>
+                    <option value="07" data-name="Delhi">Delhi (07)</option>
+                    <option value="08" data-name="Rajasthan">Rajasthan (08)</option>
+                    <option value="09" data-name="Uttar Pradesh">Uttar Pradesh (09)</option>
+                    <option value="10" data-name="Bihar">Bihar (10)</option>
+                    <option value="11" data-name="Sikkim">Sikkim (11)</option>
+                    <option value="12" data-name="Arunachal Pradesh">Arunachal Pradesh (12)</option>
+                    <option value="13" data-name="Nagaland">Nagaland (13)</option>
+                    <option value="14" data-name="Manipur">Manipur (14)</option>
+                    <option value="15" data-name="Mizoram">Mizoram (15)</option>
+                    <option value="16" data-name="Tripura">Tripura (16)</option>
+                    <option value="17" data-name="Meghalaya">Meghalaya (17)</option>
+                    <option value="18" data-name="Assam">Assam (18)</option>
+                    <option value="19" data-name="West Bengal">West Bengal (19)</option>
+                    <option value="20" data-name="Jharkhand">Jharkhand (20)</option>
+                    <option value="21" data-name="Odisha">Odisha (21)</option>
+                    <option value="22" data-name="Chhattisgarh">Chhattisgarh (22)</option>
+                    <option value="23" data-name="Madhya Pradesh">Madhya Pradesh (23)</option>
+                    <option value="24" data-name="Gujarat">Gujarat (24)</option>
+                    <option value="26" data-name="Dadra &amp; Nagar Haveli and Daman &amp; Diu">Dadra &amp; Nagar Haveli and Daman &amp; Diu (26)</option>
+                    <option value="29" data-name="Karnataka" selected>Karnataka (29)</option>
+                    <option value="30" data-name="Goa">Goa (30)</option>
+                    <option value="31" data-name="Lakshadweep">Lakshadweep (31)</option>
+                    <option value="32" data-name="Kerala">Kerala (32)</option>
+                    <option value="33" data-name="Tamil Nadu">Tamil Nadu (33)</option>
+                    <option value="34" data-name="Puducherry">Puducherry (34)</option>
+                    <option value="35" data-name="Andaman &amp; Nicobar Islands">Andaman &amp; Nicobar Islands (35)</option>
+                    <option value="36" data-name="Telangana">Telangana (36)</option>
+                    <option value="37" data-name="Andhra Pradesh">Andhra Pradesh (37)</option>
+                    <option value="38" data-name="Ladakh">Ladakh (38)</option>
+                  </select>
+                  <p class="field-help">Picking the State also fills the three GST boxes in Step 1 by itself — Karnataka: SGST + CGST, other States: IGST.</p>
+                </div>
+              </div>
+
+              <!-- STEP 3 — items -->
+              <div class="bg-white border border-espresso/10 p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-4 flex-wrap">
+                  <div>
+                    <p class="step-badge">Step 3 of 3</p>
+                    <h3 class="inv-h3 mt-3">What did you sell?</h3>
+                  </div>
+                  <button id="add-row" type="button" class="btn-ghost">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                    Add Another Item
+                  </button>
+                </div>
+                <p class="field-help mt-3">Pick an item from your gallery list, or choose “Custom item…” and type the name.
+                  <span class="font-semibold text-espresso">Basic Price</span> = rate for one piece (<span class="font-semibold text-espresso kn">ಬೆಲೆ</span>).
+                  <span class="font-semibold text-espresso">Quantity</span> = how many pieces (<span class="font-semibold text-espresso kn">ಎಷ್ಟು</span>).
+                  HSN Code <span class="font-semibold text-espresso">44092010</span> is already written for you.</p>
+                <div id="line-items" class="mt-5 space-y-4"></div>
+              </div>
+
+              <!-- FINISH — send, keep, print -->
+              <div class="bg-white border border-espresso/10 p-6 sm:p-7">
+                <p class="step-badge">All done?</p>
+                <h3 class="inv-h3 mt-3">Send it, keep it, print it.</h3>
+                <div class="inv-actions mt-5">
+                  <button id="inv-share" type="button" class="btn-wa">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    Send on WhatsApp
+                  </button>
+                  <button id="inv-save" type="button" class="btn-brass">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save Invoice
+                  </button>
+                  <button id="inv-download" type="button" class="btn-dark">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                    Download PDF
+                  </button>
+                  <button id="inv-print" type="button" class="btn-ghost">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print
+                  </button>
+                </div>
+                <p class="field-help"><span class="font-semibold text-espresso">Send</span> hands the real PDF bill to WhatsApp. <span class="font-semibold text-espresso">Save</span> files it in the “Saved Invoices” list below — open it again any time, edit and send to anyone.</p>
+              </div>
+            </div>
+
+            <!-- Live preview — the printed sheet, exactly as it goes to the customer -->
+            <div>
+              <p class="text-[11.5px] font-bold tracking-[0.28em] text-umber/60 uppercase mb-4">Live Preview — Tax Invoice · Original for Recipient</p>
+              <div id="invoice-printable" role="region" aria-label="Live tax invoice preview">
+                <div class="inv-paper bg-white shadow-plate mx-auto">
+                  <div class="tinv">
+                    <!-- Printed header -->
+                    <div class="tinv-head">
+                      <img class="tinv-logo" src="./gallery/invoice-deity.png" alt="Maruthi Wood Beadings emblem">
+                      <p class="tinv-tax">TAX&nbsp;INVOICE</p>
+                      <p class="tinv-name">Maruthi Wood Beadings</p>
+                      <p class="tinv-tag">All Types of Wooden Beadings Available Here</p>
+                      <span class="tinv-mob">Mob : 99702 39890</span>
+                      <p class="tinv-addr">No. 417/2, S. No. 99, Horamavu Agara, Bangalore - 560 043</p>
+                      <p class="tinv-orig">Original for Recipient</p>
+                    </div>
+
+                    <!-- Meta grid -->
+                    <table class="tinv-table">
+                      <colgroup><col style="width:58%"><col style="width:42%"></colgroup>
+                      <tr>
+                        <td><span class="tinv-label">Invoice No. :</span> <span class="tinv-ink" id="tinv-no"></span></td>
+                        <td><span class="tinv-label">PO No. :</span> <span class="tinv-ink" id="tinv-po"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="tinv-label">Invoice Date :</span> <span class="tinv-ink" id="tinv-date"></span></td>
+                        <td><span class="tinv-label">Date of Supply :</span> <span class="tinv-ink" id="tinv-supply"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="tinv-label">Reverse Charge (Y/N) :</span> <span class="tinv-ink" id="tinv-rc"></span></td>
+                        <td><span class="tinv-label">Place of Supply :</span> <span class="tinv-ink" id="tinv-pos"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="tinv-label">State :</span> Karnataka&nbsp;&nbsp;&nbsp;<span class="tinv-label">Code :</span> <span class="tinv-code">29</span></td>
+                        <td></td>
+                      </tr>
+                    </table>
+
+                    <!-- Bill to Party -->
+                    <table class="tinv-table">
+                      <tr><td colspan="2" class="tinv-bar">Bill to Party</td></tr>
+                      <tr><td colspan="2"><span class="tinv-label">Name :</span> <span class="tinv-ink" id="tinv-cname"></span></td></tr>
+                      <tr><td colspan="2"><span class="tinv-label">Address :</span> <span class="tinv-ink" id="tinv-caddr"></span></td></tr>
+                      <tr><td colspan="2"><span class="tinv-label">GSTIN :</span> <span class="tinv-ink" id="tinv-cgstin"></span></td></tr>
+                      <tr>
+                        <td><span class="tinv-label">State :</span> <span class="tinv-ink" id="tinv-cstate"></span></td>
+                        <td style="width:30%"><span class="tinv-label">Code :</span> <span class="tinv-ink tinv-code" id="tinv-ccode"></span></td>
+                      </tr>
+                    </table>
+
+                    <!-- Items -->
+                    <table class="tinv-table">
+                      <thead>
+                        <tr>
+                          <th class="tinv-bar" style="width:8%">Sl.No.</th>
+                          <th class="tinv-bar" style="width:34%">Description</th>
+                          <th class="tinv-bar" style="width:15%">HSN Code</th>
+                          <th class="tinv-bar" style="width:13%">Basic Price</th>
+                          <th class="tinv-bar" style="width:12%">Quantity</th>
+                          <th class="tinv-bar" style="width:18%">Taxable Value</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tinv-tbody" class="tinv-rows"></tbody>
+                    </table>
+
+                    <!-- Words + totals -->
+                    <table class="tinv-table">
+                      <tr>
+                        <td class="tinv-words-cell" rowspan="5" style="width:54%">
+                          <div class="tinv-words"><span class="tinv-ink" id="tinv-words" style="font-size:15px"></span></div>
+                        </td>
+                        <td class="tinv-fill"><span class="tinv-label">Total Amount before Tax :</span></td>
+                        <td class="tinv-num" style="width:17%"><span class="tinv-ink" id="tinv-beforetax"></span></td>
+                      </tr>
+                      <tr>
+                        <td class="tinv-fill"><span class="tinv-label">Add: IGST (<span id="tinv-igst-rate">18</span>%) :</span></td>
+                        <td class="tinv-num"><span class="tinv-ink" id="tinv-igst"></span></td>
+                      </tr>
+                      <tr>
+                        <td class="tinv-fill"><span class="tinv-label">Add: SGST (<span id="tinv-sgst-rate">9</span>%) :</span></td>
+                        <td class="tinv-num"><span class="tinv-ink" id="tinv-sgst"></span></td>
+                      </tr>
+                      <tr>
+                        <td class="tinv-fill"><span class="tinv-label">Add: CGST (<span id="tinv-cgst-rate">9</span>%) :</span></td>
+                        <td class="tinv-num"><span class="tinv-ink" id="tinv-cgst"></span></td>
+                      </tr>
+                      <tr>
+                        <td class="tinv-fill"><span class="tinv-label">Total Amount after Tax :</span></td>
+                        <td class="tinv-num"><span class="tinv-ink" id="tinv-aftertax" style="font-size:16.5px;font-weight:700"></span></td>
+                      </tr>
+                    </table>
+
+                    <!-- Statutory requirements + signature -->
+                    <table class="tinv-table">
+                      <tr>
+                        <td class="tinv-bar" style="width:62%">Statutory Requirements</td>
+                        <td class="tinv-bar">GST on Reverse Charge</td>
+                      </tr>
+                      <tr>
+                        <td style="vertical-align:top;padding:0 !important">
+                          <div class="tinv-stat-box">GSTIN : 29AAIPH2735B2ZI<br>HSN Code : 44092010</div>
+                        </td>
+                        <td class="tinv-cert">
+                          <p>Certified that the particulars given above are true and correct</p>
+                          <p>For <b>Maruthi Wood Beadings</b></p>
+                          <div class="tinv-sign-space"></div>
+                          <span class="tinv-sign">Authorised Signatory</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SAVED INVOICES — small ledger kept on this device (localStorage
+               text). Open any entry to edit it, or send it to anyone.
+               Cards on phones, ledger table from md up.
+          ============================================================= -->
+          <div class="mt-12 bg-white border border-espresso/10 p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <h3 class="inv-h3">Saved Invoices <span id="hist-count" class="align-middle text-[13px] font-sans font-semibold tracking-[0.14em] text-brass ml-1"></span></h3>
+                <p class="field-help">Every invoice you save or send is kept here on this phone — even after closing the page. Press <span class="font-semibold text-espresso">Open &amp; Edit</span> to change one, or <span class="font-semibold text-espresso">Send</span> to WhatsApp it to anyone.</p>
+              </div>
+              <button id="hist-clear" type="button" class="btn-ghost danger">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                Clear All
+              </button>
+            </div>
+
+            <div id="hist-scroll" class="hist-scroll mt-6 hidden">
+              <div class="hist-head" aria-hidden="true">
+                <span>Invoice</span>
+                <span>Date</span>
+                <span>Customer</span>
+                <span>Total</span>
+                <span style="text-align:right">Actions</span>
+              </div>
+              <div id="hist-list"></div>
+            </div>
+
+            <p id="hist-empty" class="mt-6 border border-dashed border-espresso/25 bg-sand/60 px-6 py-10 text-center text-umber">
+              No invoices saved yet. Fill the three steps above, then press
+              <span class="font-semibold text-espresso">Save Invoice</span> — it will appear here.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-timber text-pearlsoft mt-auto">
+      <div class="mx-auto max-w-6xl px-5 md:px-8 py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-[15px]">© <span id="year">2026</span> Maruthi Wood Beadings — Admin Portal</p>
+        <p class="text-[14px] text-pearlsoft/80">Gallery data is stored in this browser only (localStorage). Keep backups of your original photos.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- PDF rendering veil -->
+  <div id="pdf-veil" class="hidden" data-html2canvas-ignore role="status" aria-label="Generating PDF">
+    <div class="text-center">
+      <div class="veil-spin mx-auto"></div>
+      <p class="mt-5 text-pearl font-semibold text-[16px] tracking-wide">Preparing your PDF…</p>
+      <p class="mt-1.5 text-pearlsoft text-[14px]">Rendering the A4 invoice — this takes a few seconds.</p>
+    </div>
+  </div>
+
+  <!-- Confirm modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[120]" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div id="confirm-backdrop" class="absolute inset-0 bg-timberdeep/70"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5">
+      <div class="bg-white w-full max-w-md border border-espresso/15 shadow-plate">
+        <h3 id="confirm-title" class="font-display font-semibold text-[1.7rem] text-espresso px-7 pt-7 leading-tight"></h3>
+        <p id="confirm-body" class="mt-2.5 text-umber text-[16px] leading-relaxed px-7"></p>
+        <div class="mt-7 px-7 pb-7 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+          <button id="confirm-cancel" type="button" class="btn-ghost">Cancel</button>
+          <button id="confirm-ok" type="button" class="btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp handoff — shows when the browser blocked the auto-opened
+       tab. The green button is a real link, so the tap always works. -->
+  <div id="wa-modal" class="hidden fixed inset-0 z-[120]" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+    <div id="wa-backdrop" class="absolute inset-0 bg-timberdeep/70"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5">
+      <div class="bg-white w-full max-w-md border border-espresso/15 shadow-plate">
+        <h3 id="wa-title" class="font-display font-semibold text-[1.55rem] text-espresso px-7 pt-7 leading-tight">Bill is ready for WhatsApp</h3>
+        <p class="mt-3 text-umber text-[15.5px] leading-relaxed px-7">
+          The PDF was downloaded as <span id="wa-file" class="font-semibold text-espresso break-all"></span>.
+        </p>
+        <p class="mt-2.5 text-umber text-[15.5px] leading-relaxed px-7">
+          WhatsApp links carry text only — the file itself goes as an attachment. Open the customer's chat below, then attach the PDF: on the phone use the clip → <span class="font-semibold text-espresso">Document</span>, on the computer drag the file into the chat.
+        </p>
+        <div class="mt-7 px-7 pb-7 flex flex-col gap-3">
+          <a id="wa-link" href="#" target="_blank" rel="noopener" class="btn-wa w-full inline-flex items-center justify-center gap-2.5 text-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.27-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1 6.92-12.36Zm-3.1 4.05c-.18 0-.47.07-.72.34-.24.27-.93.9-.93 2.2 0 1.3.94 2.55 1.07 2.72.13.18 1.83 2.9 4.5 3.95 2.23.88 2.68.7 3.17.66.48-.05 1.57-.64 1.8-1.27.22-.62.22-1.16.16-1.27-.07-.11-.25-.18-.53-.31-.27-.14-1.57-.78-1.81-.87-.24-.09-.42-.13-.6.14-.17.27-.68.86-.83 1.04-.16.18-.31.2-.58.07a7.14 7.14 0 0 1-2.1-1.3 7.9 7.9 0 0 1-1.45-1.82c-.16-.27-.02-.42.12-.55.13-.13.3-.34.45-.52.15-.17.2-.3.3-.5.1-.17.05-.34-.03-.48-.07-.14-.6-1.44-.82-1.97-.18-.42-.36-.4-.53-.4h-.47Z"/></svg>
+            <span>Open WhatsApp — <span id="wa-cust"></span></span>
+          </a>
+          <button id="wa-close" type="button" class="btn-ghost w-full">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       APPLICATION
+  ================================================================= -->
+  <script src="./store.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var store = window.MWBStore;
+    if (!store) { return; }
+
+    function $(id) { return document.getElementById(id); }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) { n.className = cls; }
+      if (text != null) { n.textContent = text; }
+      return n;
+    }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    var B = store.BRAND;
+
+    /* =====================================================
+       TOASTS
+    ===================================================== */
+    var toastRoot = $('toast-root');
+    function toast(msg, ms) {
+      var t = el('div', 'toast', msg);
+      toastRoot.appendChild(t);
+      requestAnimationFrame(function () { t.classList.add('show'); });
+      setTimeout(function () {
+        t.classList.remove('show');
+        setTimeout(function () { if (t.parentNode) { t.parentNode.removeChild(t); } }, 360);
+      }, ms || 3600);
+    }
+
+    /* =====================================================
+       CONFIRM MODAL (promise-based)
+    ===================================================== */
+    var confirmResolve = null;
+    function confirmAction(opts) {
+      $('confirm-title').textContent = opts.title;
+      $('confirm-body').textContent = opts.body || '';
+      var ok = $('confirm-ok');
+      ok.textContent = opts.confirmLabel || 'Confirm';
+      ok.className = opts.danger ? 'btn-danger' : 'btn-dark';
+      $('confirm-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      return new Promise(function (res) { confirmResolve = res; });
+    }
+    function settleConfirm(v) {
+      $('confirm-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (confirmResolve) { confirmResolve(v); confirmResolve = null; }
+    }
+    $('confirm-ok').addEventListener('click', function () { settleConfirm(true); });
+    $('confirm-cancel').addEventListener('click', function () { settleConfirm(false); });
+    $('confirm-backdrop').addEventListener('click', function () { settleConfirm(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('confirm-modal').classList.contains('hidden')) { settleConfirm(false); }
+    });
+
+    /* =====================================================
+       PIN LOCK
+    ===================================================== */
+    var PIN = 'maruthi2026';
+    var SESSION_KEY = 'mwb_admin_v2_unlocked';
+
+    function isUnlocked() {
+      try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; }
+    }
+    function showShell() {
+      $('lock-screen').classList.add('hidden');
+      $('admin-shell').classList.remove('hidden');
+      refreshAll();
+      restoreTab();
+      $('year').textContent = String(new Date().getFullYear());
+    }
+    function showLock() {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* noop */ }
+      $('admin-shell').classList.add('hidden');
+      $('lock-screen').classList.remove('hidden');
+      var pin = $('pin-input');
+      pin.value = '';
+      pin.type = 'password';
+      pin.focus();
+    }
+    function tryUnlock() {
+      var pin = $('pin-input');
+      if (pin.value === PIN) {
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) { /* noop */ }
+        $('pin-error').classList.add('hidden');
+        showShell();
+        toast('Portal unlocked — welcome back.');
+      } else {
+        $('pin-error').classList.remove('hidden');
+        var card = pin.closest('div.relative') || pin;
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        pin.select();
+      }
+    }
+    $('unlock-btn').addEventListener('click', tryUnlock);
+    $('pin-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { tryUnlock(); }
+    });
+    $('pin-input').addEventListener('input', function () {
+      $('pin-error').classList.add('hidden');
+    });
+    $('pin-toggle').addEventListener('click', function () {
+      var pin = $('pin-input');
+      var showing = pin.type === 'text';
+      pin.type = showing ? 'password' : 'text';
+      this.setAttribute('aria-label', showing ? 'Show PIN' : 'Hide PIN');
+      pin.focus();
+    });
+    $('lock-btn').addEventListener('click', function () {
+      showLock();
+      toast('Session locked.');
+    });
+
+    /* =====================================================
+       TABS — Invoice Generator leads (the everyday tool); the
+       choice is remembered on this device for next visit.
+    ===================================================== */
+    var TAB_KEY = 'mwb_admin_tab';
+
+    function switchTab(name, opts) {
+      var isInvoice = name === 'invoice';
+      $('tab-btn-invoice').classList.toggle('active', isInvoice);
+      $('tab-btn-gallery').classList.toggle('active', !isInvoice);
+      $('tab-btn-invoice').setAttribute('aria-selected', String(isInvoice));
+      $('tab-btn-gallery').setAttribute('aria-selected', String(!isInvoice));
+      $('panel-invoice').classList.toggle('hidden', !isInvoice);
+      $('panel-gallery').classList.toggle('hidden', isInvoice);
+      try { localStorage.setItem(TAB_KEY, name); } catch (e) { /* noop */ }
+      if (!opts || !opts.silent) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    }
+    function restoreTab() {
+      var t = 'invoice';
+      try { t = localStorage.getItem(TAB_KEY) || 'invoice'; } catch (e) { /* noop */ }
+      switchTab(t === 'gallery' ? 'gallery' : 'invoice', { silent: true });
+    }
+    $('tab-btn-invoice').addEventListener('click', function () { switchTab('invoice'); });
+    $('tab-btn-gallery').addEventListener('click', function () { switchTab('gallery'); });
+
+    /* =====================================================
+       GALLERY MANAGER
+    ===================================================== */
+    var items = [];
+    var editingId = null;
+    var pendingImage = null; /* { kind: 'data', value, meta } or { kind: 'url', value } */
+
+    var dropzone = $('dropzone');
+    var photoInput = $('photo-input');
+    var photoPreview = $('photo-preview');
+    var previewImg = $('preview-img');
+    var photoMeta = $('photo-meta');
+
+    function setPendingImage(p) {
+      pendingImage = p;
+      if (p) {
+        previewImg.src = p.value;
+        store.guardImage(previewImg, { title: $('g-title').value.trim() || 'Beading Photo', profile: 'half-round' });
+        photoPreview.classList.remove('hidden');
+        photoMeta.textContent = p.kind === 'data'
+          ? 'Compressed to ' + p.meta.width + '×' + p.meta.height + ' px · ~' + p.meta.kb + ' KB (JPEG 82%) — safe for browser storage'
+          : 'Using image URL — the photo loads from the web link.';
+        $('url-error').classList.add('hidden');
+      } else {
+        photoPreview.classList.add('hidden');
+        previewImg.removeAttribute('src');
+      }
+    }
+
+    dropzone.addEventListener('click', function () { photoInput.click(); });
+    dropzone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); photoInput.click(); }
+    });
+    photoInput.addEventListener('change', function () {
+      var file = photoInput.files && photoInput.files[0];
+      photoInput.value = '';
+      if (!file) { return; }
+      toast('Compressing photo…', 2500);
+      store.compressImage(file, { maxWidth: 1200, quality: 0.82 }).then(function (res) {
+        setPendingImage({ kind: 'data', value: res.dataUrl, meta: res });
+        toast('Photo compressed to ~' + res.kb + ' KB and ready to save.');
+      }).catch(function (err) {
+        toast(err && err.message ? err.message : 'That photo could not be processed.', 4500);
+      });
+    });
+    $('photo-remove').addEventListener('click', function () { setPendingImage(null); });
+
+    /* URL mode */
+    $('url-mode-toggle').addEventListener('click', function () {
+      var box = $('url-mode');
+      var open = box.classList.toggle('hidden') === false;
+      this.textContent = open ? 'Hide image URL option' : 'Or paste an image URL instead';
+      if (open) { $('photo-url').focus(); }
+    });
+    $('url-load').addEventListener('click', function () {
+      var url = $('photo-url').value.trim();
+      var err = $('url-error');
+      if (!/^https?:\/\/.+/i.test(url)) {
+        err.textContent = 'Enter a full image URL starting with https://';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      var probe = new Image();
+      probe.onload = function () {
+        setPendingImage({ kind: 'url', value: url });
+        toast('Image URL verified and previewed.');
+      };
+      probe.onerror = function () {
+        err.textContent = 'That image URL could not be loaded — check the link, or upload a photo instead.';
+        err.classList.remove('hidden');
+      };
+      probe.src = url;
+    });
+
+    /* Save / update */
+    $('gallery-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var title = $('g-title').value.trim();
+      var desc = $('g-desc').value.trim();
+
+      if (!title) { toast('Please give this beading a title.'); $('g-title').focus(); return; }
+      var image = pendingImage ? pendingImage.value : null;
+      if (!image && editingId) {
+        var existing = store.getById(editingId);
+        if (existing) { image = existing.image; }
+      }
+      if (!image) { toast('Please add a photo first — upload from your phone or paste an image URL.'); return; }
+
+      var res = store.upsert({ id: editingId || undefined, title: title, description: desc, image: image });
+      if (!res.ok) {
+        if (res.error === 'QUOTA') {
+          toast('Browser storage is full — delete a few photos or use smaller images, then try again.', 6000);
+        } else {
+          toast(res.error || 'Could not save — please try again.');
+        }
+        return;
+      }
+      toast(editingId ? 'Beading updated — the public gallery is live.' : 'Beading published — the public gallery is live.');
+      resetForm();
+      refreshAll();
+    });
+    $('g-cancel').addEventListener('click', function () { resetForm(); });
+
+    function resetForm() {
+      editingId = null;
+      pendingImage = null;
+      $('gallery-form').reset();
+      setPendingImage(null);
+      $('g-title').value = '';
+      $('g-desc').value = '';
+      $('photo-url').value = '';
+      $('form-title').textContent = 'Add a Beading Photo';
+      $('g-save-label').textContent = 'Save to Gallery';
+      $('g-cancel').classList.add('hidden');
+    }
+
+    function startEdit(item) {
+      editingId = item.id;
+      $('g-title').value = item.title;
+      $('g-desc').value = item.description || '';
+      if (/^data:image\//.test(item.image)) {
+        setPendingImage({ kind: 'data', value: item.image, meta: { width: '—', height: '—', kb: Math.round(item.image.length * 0.75 / 1024) } });
+        photoMeta.textContent = 'Existing compressed photo · ~' + Math.round(item.image.length * 0.75 / 1024) + ' KB';
+      } else {
+        setPendingImage({ kind: 'url', value: item.image });
+      }
+      $('form-title').textContent = 'Edit Beading';
+      $('g-save-label').textContent = 'Update Beading';
+      $('g-cancel').classList.remove('hidden');
+      $('gallery-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('g-title').focus();
+      renderGalleryList();
+    }
+
+    /* List rendering */
+    function renderGalleryList() {
+      var root = $('gallery-list');
+      root.innerHTML = '';
+      $('gallery-empty').classList.toggle('hidden', items.length > 0);
+      $('g-count').textContent = items.length ? '(' + items.length + ')' : '';
+
+      items.forEach(function (item) {
+        var card = el('article', 'bg-white border border-espresso/10 flex flex-col sm:flex-row overflow-hidden transition-shadow');
+        if (item.id === editingId) {
+          card.className += ' ring-2 ring-brass shadow-plate';
+        }
+        var media = el('div', 'sm:w-44 flex-none aspect-[4/3] sm:aspect-auto sm:min-h-[150px] bg-sand');
+        var img = document.createElement('img');
+        img.alt = item.title + ' — thumbnail';
+        img.className = 'w-full h-full object-cover';
+        img.loading = 'lazy';
+        img.src = item.image;
+        store.guardImage(img, { title: item.title, profile: item.profile });
+        media.appendChild(img);
+
+        var body = el('div', 'flex-1 p-5 flex flex-col min-w-0');
+        body.appendChild(el('h4', 'font-semibold text-espresso text-[16.5px] leading-snug', item.title));
+        body.appendChild(el('p', 'mt-1.5 text-umber text-[14px] leading-relaxed', item.description || 'No description yet.'));
+
+        var actions = el('div', 'mt-auto pt-4 flex gap-2.5 flex-wrap');
+        var editBtn = el('button', 'btn-ghost', 'Edit');
+        editBtn.type = 'button';
+        editBtn.addEventListener('click', function () { startEdit(item); });
+        var delBtn = el('button', 'btn-ghost danger', 'Delete');
+        delBtn.type = 'button';
+        delBtn.addEventListener('click', function () {
+          confirmAction({
+            title: 'Remove this beading?',
+            body: '“' + item.title + '” will be removed from the public gallery immediately. This cannot be undone.',
+            confirmLabel: 'Delete Beading',
+            danger: true
+          }).then(function (yes) {
+            if (!yes) { return; }
+            var res = store.remove(item.id);
+            if (res.ok) {
+              if (editingId === item.id) { resetForm(); }
+              toast('Beading removed from the gallery.');
+            } else {
+              toast(res.error || 'Could not delete — please try again.');
+            }
+          });
+        });
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        body.appendChild(actions);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        root.appendChild(card);
+      });
+
+      var bytes = store.storageBytes();
+      var sizeText = bytes < 102400
+        ? Math.max(1, Math.round(bytes / 1024)) + ' KB'
+        : (bytes / 1024 / 1024).toFixed(2) + ' MB';
+      $('storage-meter').textContent = 'Gallery storage in this browser: ~' + sizeText + ' of the ~5 MB local allowance.';
+    }
+
+    $('restore-defaults').addEventListener('click', function () {
+      confirmAction({
+        title: 'Restore default sample photos?',
+        body: 'Your current gallery will be replaced with the five factory sample beading photographs.',
+        confirmLabel: 'Restore Samples',
+        danger: true
+      }).then(function (yes) {
+        if (!yes) { return; }
+        var res = store.resetDefaults();
+        if (res.ok) {
+          resetForm();
+          toast('Default sample photos restored.');
+        } else {
+          toast('Could not restore — please try again.');
+        }
+      });
+    });
+
+    /* =====================================================
+       TAX INVOICE GENERATOR — a live digital copy of the firm's
+       printed GST bill book. Same blue frame and the same boxes:
+       PO No., Date of Supply, Reverse Charge, Bill-to GSTIN and
+       PIN, HSN 44092010, Basic Price × Quantity = Taxable Value,
+       the IGST / SGST / CGST rows and the amount in words.
+       Every total writes itself. The paper book truncates paise
+       (26,565 → SGST 2,390 + CGST 2,390 = 31,345), so the digital
+       bill truncates the same way — the numbers always match.
+    ===================================================== */
+    var SEQ_KEY = 'mwb_invoice_seq';
+    var SEQ_BASE = 269;            /* last number already written in the paper book */
+    var HSN_DEFAULT = '44092010';  /* printed in the Statutory Requirements box */
+    var MIN_ITEM_ROWS = 8;         /* blank ruled rows so the sheet looks like the book */
+
+    /* Printed header facts — exactly as they are printed on the book */
+    var FIRM = {
+      name: 'Maruthi Wood Beadings',
+      tagline: 'All Types of Wooden Beadings Available Here',
+      mobile: '99702 39890',
+      address: 'No. 417/2, S. No. 99, Horamavu Agara, Bangalore - 560 043',
+      gstin: '29AAIPH2735B2ZI',
+      hsn: '44092010',
+      state: 'Karnataka',
+      stateCode: '29'
+    };
+
+    function readSeq() {
+      try {
+        var n = parseInt(localStorage.getItem(SEQ_KEY) || '0', 10) || 0;
+        return Math.max(n, SEQ_BASE);
+      } catch (e) { return SEQ_BASE; }
+    }
+    function writeSeq(n) {
+      try { localStorage.setItem(SEQ_KEY, String(n)); } catch (e) { /* noop */ }
+    }
+    function makeNumber(n) { return String(n); }  /* the book writes plain numbers: 269, 270 … */
+
+    function inr(n) {
+      n = Number(n) || 0;
+      return n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+    function fmtDDMMYYYY(raw) {
+      if (!raw) { return ''; }
+      var dt = new Date(raw + 'T00:00:00');
+      return isNaN(dt.getTime()) ? raw : pad2(dt.getDate()) + '/' + pad2(dt.getMonth() + 1) + '/' + dt.getFullYear();
+    }
+
+    /* ---- Amount in words (Indian numbering, exactly the box under the bill) ---- */
+    var W_ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+      'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    var W_TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    function twoWords(n) {
+      if (n < 20) { return W_ONES[n]; }
+      var t = W_TENS[Math.floor(n / 10)];
+      var o = n % 10;
+      return o ? (t + ' ' + W_ONES[o]) : t;
+    }
+    function wordsUnder1000(n) {
+      var s = '';
+      var h = Math.floor(n / 100);
+      var rest = n % 100;
+      if (h) { s += W_ONES[h] + ' Hundred'; }
+      if (rest) { s += (s ? ' ' : '') + twoWords(rest); }
+      return s;
+    }
+    function numToWordsIndian(num) {
+      num = Math.floor(Math.abs(num));
+      if (num === 0) { return 'Zero'; }
+      var parts = [];
+      var crore = Math.floor(num / 10000000);
+      var lakh = Math.floor(num / 100000) % 100;
+      var thousand = Math.floor(num / 1000) % 100;
+      var rest = num % 1000;
+      if (crore) { parts.push(numToWordsIndian(crore) + ' Crore'); }
+      if (lakh) { parts.push(twoWords(lakh) + ' Lakh'); }
+      if (thousand) { parts.push(twoWords(thousand) + ' Thousand'); }
+      if (rest) { parts.push(wordsUnder1000(rest)); }
+      return parts.join(' ');
+    }
+
+    /* ---- Line items: Description, HSN Code, Basic Price, Quantity ---- */
+    function fillItemOptions(sel, keep) {
+      var prev = keep ? sel.value : null;
+      sel.innerHTML = '';
+      items.forEach(function (it) {
+        var o = el('option', null, it.title);
+        o.value = it.title;
+        sel.appendChild(o);
+      });
+      var c = el('option', null, 'Custom item…');
+      c.value = '__custom';
+      sel.appendChild(c);
+      if (prev === '__custom' || (prev && items.some(function (i) { return i.title === prev; }))) {
+        sel.value = prev;
+      }
+    }
+
+    function addRow() {
+      var row = el('div', 'inv-row border border-espresso/12 bg-sand/40 p-4');
+
+      var cItem = el('div', 'igc-full igc-3');
+      cItem.appendChild(el('span', 'field-label', 'Description'));
+      var sel = el('select', 'field-select inv-item');
+      sel.setAttribute('aria-label', 'Item description');
+      fillItemOptions(sel, false);
+      cItem.appendChild(sel);
+      var custom = el('input', 'field-input inv-custom hidden');
+      custom.type = 'text';
+      custom.placeholder = 'Type the item name — e.g. Wooden ball';
+      custom.setAttribute('aria-label', 'Custom item name');
+      cItem.appendChild(custom);
+
+      var cHsn = el('div');
+      cHsn.className = 'igc-2';
+      cHsn.appendChild(el('span', 'field-label', 'HSN Code'));
+      var hsn = el('input', 'field-input inv-hsn');
+      hsn.type = 'text'; hsn.inputMode = 'numeric'; hsn.spellcheck = false;
+      hsn.value = HSN_DEFAULT;
+      hsn.setAttribute('aria-label', 'HSN code');
+      cHsn.appendChild(hsn);
+
+      var cPrice = el('div');
+      cPrice.className = 'igc-2';
+      cPrice.appendChild(el('span', 'field-label', 'Basic Price (₹)'));
+      var price = el('input', 'field-input inv-price');
+      price.type = 'number'; price.min = '0'; price.step = '0.01'; price.inputMode = 'decimal'; price.placeholder = '0';
+      price.setAttribute('aria-label', 'Basic price for one piece in rupees');
+      cPrice.appendChild(price);
+
+      var cQty = el('div');
+      cQty.className = 'igc-2';
+      cQty.appendChild(el('span', 'field-label', 'Quantity'));
+      var qty = el('input', 'field-input inv-qty');
+      qty.type = 'number'; qty.min = '0'; qty.step = '1'; qty.inputMode = 'numeric'; qty.placeholder = '0';
+      qty.setAttribute('aria-label', 'Quantity in pieces');
+      cQty.appendChild(qty);
+
+      var cTot = el('div');
+      cTot.className = 'igc-3';
+      cTot.appendChild(el('span', 'field-label', 'Taxable'));
+      cTot.appendChild(el('div', 'inv-row-total', '₹ 0'));
+
+      var cDel = el('div');
+      cDel.className = 'igc-del';
+      var del = el('button', 'inv-row-del');
+      del.type = 'button';
+      del.setAttribute('aria-label', 'Remove this item');
+      del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';
+      cDel.appendChild(del);
+
+      row.appendChild(cItem); row.appendChild(cHsn); row.appendChild(cPrice); row.appendChild(cQty); row.appendChild(cTot); row.appendChild(cDel);
+      $('line-items').appendChild(row);
+    }
+
+    $('add-row').addEventListener('click', function () {
+      addRow();
+      var rows = document.querySelectorAll('#line-items .inv-row');
+      var last = rows[rows.length - 1];
+      if (last) { last.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+
+    $('line-items').addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.classList.contains('inv-item')) {
+        var row = t.closest('.inv-row');
+        var custom = row.querySelector('.inv-custom');
+        custom.classList.toggle('hidden', t.value !== '__custom');
+        if (t.value === '__custom') { custom.focus(); }
+      }
+      renderInvoice();
+    });
+    $('line-items').addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.classList.contains('inv-custom') || t.classList.contains('inv-hsn')) { renderInvoice(); return; }
+      if (t.classList.contains('inv-price') || t.classList.contains('inv-qty')) {
+        updateRowTotals();
+        renderInvoice();
+      }
+    });
+    $('line-items').addEventListener('click', function (e) {
+      var btn = e.target.closest('.inv-row-del');
+      if (btn) {
+        if (document.querySelectorAll('#line-items .inv-row').length <= 1) {
+          toast('Keep at least one item — just change its name, price or quantity instead.');
+          return;
+        }
+        btn.closest('.inv-row').remove();
+        renderInvoice();
+      }
+    });
+
+    function readRows() {
+      var rows = [];
+      var nodes = document.querySelectorAll('#line-items .inv-row');
+      Array.prototype.forEach.call(nodes, function (row) {
+        var sel = row.querySelector('.inv-item');
+        var custom = row.querySelector('.inv-custom');
+        var label = sel.value === '__custom' ? custom.value.trim() : (sel.value || '');
+        var hsn = (row.querySelector('.inv-hsn').value || '').trim();
+        var price = parseFloat(row.querySelector('.inv-price').value) || 0;
+        var qty = parseFloat(row.querySelector('.inv-qty').value) || 0;
+        rows.push({ label: label, hsn: hsn, price: price, qty: qty, taxable: Math.round(price * qty * 100) / 100 });
+      });
+      return rows;
+    }
+    function updateRowTotals() {
+      var rows = readRows();
+      var nodes = document.querySelectorAll('#line-items .inv-row');
+      Array.prototype.forEach.call(nodes, function (row, i) {
+        row.querySelector('.inv-row-total').textContent = '₹ ' + inr(rows[i].taxable);
+      });
+    }
+
+    function readMeta() {
+      var stateSel = $('cust-state');
+      var opt = stateSel.options[stateSel.selectedIndex];
+      var stateName = (opt && opt.getAttribute('data-name')) ? opt.getAttribute('data-name') : FIRM.state;
+      var stateCode = stateSel.value || FIRM.stateCode;
+      return {
+        no: $('inv-no-input').value.trim() || makeNumber(readSeq() + 1),
+        dateRaw: $('inv-date-input').value,
+        po: $('inv-po-input').value.trim(),
+        supplyRaw: $('inv-supply-input').value || $('inv-date-input').value,
+        rc: $('inv-reverse-charge').value || 'N',
+        igstRate: parseFloat($('inv-igst-rate').value) || 0,
+        sgstRate: parseFloat($('inv-sgst-rate').value) || 0,
+        cgstRate: parseFloat($('inv-cgst-rate').value) || 0,
+        place: $('inv-place-input').value.trim() || stateName,
+        cname: $('cust-name').value.trim(),
+        cphone: $('cust-phone').value.trim(),
+        caddr: $('cust-address').value.trim(),
+        cgstin: $('cust-gstin').value.trim(),
+        cpin: $('cust-pin').value.trim(),
+        cstate: stateName,
+        cstateCode: stateCode
+      };
+    }
+
+    var lastInvoice = null;
+
+    function renderInvoice() {
+      var rows = readRows();
+      var meta = readMeta();
+
+      /* meta boxes on the sheet */
+      $('tinv-no').textContent = meta.no;
+      $('tinv-date').textContent = fmtDDMMYYYY(meta.dateRaw);
+      $('tinv-po').textContent = meta.po;
+      $('tinv-supply').textContent = fmtDDMMYYYY(meta.supplyRaw);
+      $('tinv-rc').textContent = meta.rc;
+      $('tinv-pos').textContent = meta.place;
+      $('tinv-cname').textContent = meta.cname;
+      $('tinv-caddr').textContent = meta.caddr;
+      $('tinv-cgstin').textContent = meta.cgstin;
+      $('tinv-cstate').textContent = meta.cstate;
+      $('tinv-ccode').textContent = meta.cpin || meta.cstateCode;
+
+      /* item rows — written rows first, then blank ruled rows like the book */
+      var tb = $('tinv-tbody');
+      tb.innerHTML = '';
+      var shown = rows.filter(function (r) { return r.label || r.price || r.qty; });
+      var total = Math.max(shown.length, MIN_ITEM_ROWS);
+      for (var i = 0; i < total; i++) {
+        var tr = el('tr');
+        if (i < shown.length) {
+          var r = shown[i];
+          tr.appendChild(el('td', 'tinv-center tinv-ink', String(i + 1)));
+          tr.appendChild(el('td', 'tinv-ink', r.label || ''));
+          tr.appendChild(el('td', 'tinv-center tinv-ink', r.hsn || ''));
+          tr.appendChild(el('td', 'tinv-num tinv-ink', r.price ? inr(r.price) : ''));
+          tr.appendChild(el('td', 'tinv-num tinv-ink', r.qty ? String(r.qty) : ''));
+          tr.appendChild(el('td', 'tinv-num tinv-ink', r.taxable ? inr(r.taxable) : ''));
+        } else {
+          tr.appendChild(el('td')); tr.appendChild(el('td')); tr.appendChild(el('td'));
+          tr.appendChild(el('td')); tr.appendChild(el('td')); tr.appendChild(el('td'));
+        }
+        tb.appendChild(tr);
+      }
+      var tinvRoot = document.querySelector('#invoice-printable .tinv');
+      if (tinvRoot) { tinvRoot.classList.toggle('tinv-compact', shown.length > MIN_ITEM_ROWS); }
+
+      /* totals — the book truncates paise, never rounds up. Each tax is
+         its own line now: whatever rate is picked above is charged, a
+         zeroed tax leaves the amount blank exactly like the paper book. */
+      var subtotal = shown.reduce(function (s, r) { return s + r.taxable; }, 0);
+      var igst = meta.igstRate > 0 ? Math.floor(subtotal * meta.igstRate / 100) : 0;
+      var sgst = meta.sgstRate > 0 ? Math.floor(subtotal * meta.sgstRate / 100) : 0;
+      var cgst = meta.cgstRate > 0 ? Math.floor(subtotal * meta.cgstRate / 100) : 0;
+      var grand = subtotal + igst + sgst + cgst;
+
+      $('tinv-beforetax').textContent = subtotal ? inr(subtotal) : '';
+      /* A zeroed tax keeps the pre-printed book rate in its label (the
+         paper book always reads IGST 18% / SGST 9% / CGST 9%) and only
+         the amount cell stays blank; a special rate shows itself. */
+      $('tinv-igst-rate').textContent = meta.igstRate > 0 ? String(meta.igstRate) : '18';
+      $('tinv-sgst-rate').textContent = meta.sgstRate > 0 ? String(meta.sgstRate) : '9';
+      $('tinv-cgst-rate').textContent = meta.cgstRate > 0 ? String(meta.cgstRate) : '9';
+      $('tinv-igst').textContent = igst ? inr(igst) : '';
+      $('tinv-sgst').textContent = sgst ? inr(sgst) : '';
+      $('tinv-cgst').textContent = cgst ? inr(cgst) : '';
+      $('tinv-aftertax').textContent = grand ? inr(grand) : '';
+      $('tinv-words').textContent = grand ? numToWordsIndian(grand) : '';
+
+      lastInvoice = { meta: meta, rows: shown, subtotal: subtotal, igst: igst, sgst: sgst, cgst: cgst, grand: grand };
+    }
+
+    /* Invoice meta inputs */
+    ['inv-no-input', 'inv-date-input', 'inv-po-input', 'inv-supply-input', 'inv-igst-rate',
+     'inv-sgst-rate', 'inv-cgst-rate',
+     'inv-reverse-charge', 'inv-place-input', 'cust-name', 'cust-phone', 'cust-address',
+     'cust-gstin', 'cust-pin'].forEach(function (id) {
+      $(id).addEventListener('input', renderInvoice);
+      $(id).addEventListener('change', renderInvoice);
+    });
+    /* Picking a state rewrites Place of Supply (still editable afterwards)
+       and resets the three GST boxes to the book standard for that state. */
+    $('cust-state').addEventListener('change', function () {
+      var opt = this.options[this.selectedIndex];
+      $('inv-place-input').value = (opt && opt.getAttribute('data-name')) ? opt.getAttribute('data-name') : '';
+      applyTaxDefaults(this.value);
+      renderInvoice();
+    });
+    /* The book standard: inside Karnataka → SGST 9% + CGST 9%, any other
+       State → IGST 18%. Picking the State writes these so nothing needs
+       touching on a normal bill — each tax can still be changed or zeroed
+       by hand for special cases. */
+    function applyTaxDefaults(stateCode) {
+      var local = String(stateCode || FIRM.stateCode) === FIRM.stateCode;
+      $('inv-igst-rate').value = local ? '0' : '18';
+      $('inv-sgst-rate').value = local ? '9' : '0';
+      $('inv-cgst-rate').value = local ? '9' : '0';
+    }
+    $('inv-notax').addEventListener('click', function () {
+      $('inv-igst-rate').value = '0';
+      $('inv-sgst-rate').value = '0';
+      $('inv-cgst-rate').value = '0';
+      renderInvoice();
+      toast('All three taxes zeroed — no GST on this bill.');
+    });
+    $('inv-new-btn').addEventListener('click', function () {
+      var next = readSeq() + 1;
+      writeSeq(next);
+      $('inv-no-input').value = makeNumber(next);
+      renderInvoice();
+      toast('Next invoice number written.');
+    });
+
+    function initInvoice() {
+      $('inv-no-input').value = makeNumber(readSeq() + 1);
+      var now = new Date();
+      var today = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      $('inv-date-input').value = today;
+      $('inv-supply-input').value = today;
+      $('inv-reverse-charge').value = 'N';
+      $('cust-state').value = FIRM.stateCode;
+      $('inv-place-input').value = FIRM.state;
+      applyTaxDefaults(FIRM.stateCode);
+      if (!document.querySelector('#line-items .inv-row')) { addRow(); }
+      renderInvoice();
+    }
+
+    /* ---- PDF / Print / WhatsApp ---- */
+    function normalizeWa(raw) {
+      var d = String(raw || '').replace(/\D/g, '');
+      if (!d) { return ''; }
+      if (d.length === 10) { d = '91' + d; }
+      while (d.charAt(0) === '0') { d = d.substring(1); }
+      return d;
+    }
+
+    /* Blank-capture guard: a few browsers and phone WebViews render the
+       clone empty. After every capture the canvas is sampled for ink; if
+       it comes out (almost) blank the capture is retried once with
+       different engine settings, and if it still comes out empty the user
+       is told to use Print → “Save as PDF” — the browser's native engine,
+       which cannot fail this way. */
+    var captureBlank = false;
+    function sampleCanvasInk(canvas) {
+      try {
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width, h = canvas.height;
+        if (!w || !h) { return 0; }
+        var step = Math.max(3, Math.round(Math.sqrt((w * h) / 9000)));
+        var d = ctx.getImageData(0, 0, w, h).data;
+        var total = 0, inked = 0;
+        for (var y = 0; y < h; y += step) {
+          for (var x = 0; x < w; x += step) {
+            var i = (y * w + x) * 4; total++;
+            if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { inked++; }
+          }
+        }
+        return inked / Math.max(1, total);
+      } catch (e) { return 1; }
+    }
+
+    function pdfOptions(filename, hcOverride) {
+      var opt = {
+        margin: [6, 6, 8, 6],
+        image: { type: 'jpeg', quality: 0.96 },
+        html2canvas: {
+          scale: 2, useCORS: true, backgroundColor: '#FFFFFF', logging: false, windowWidth: 860, scrollX: 0, scrollY: 0,
+          onrendered: function (canvas) {
+            captureBlank = sampleCanvasInk(canvas) < 0.004;
+          }
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+      if (hcOverride) {
+        Object.keys(hcOverride).forEach(function (k) {
+          if (hcOverride[k] === null) { delete opt.html2canvas[k]; } else { opt.html2canvas[k] = hcOverride[k]; }
+        });
+      }
+      if (filename) { opt.filename = filename; }
+      return opt;
+    }
+
+    /* Prepare the capture: html2pdf clones the sheet into its own fixed
+       overlay and crops from the document's top-left, so the live page
+       must be scrolled to the top first (the veil hides the jump) — and
+       everything is restored exactly afterwards. */
+    var captureScrollY = 0;
+    function captureOn(on) {
+      if (on) {
+        captureScrollY = window.pageYOffset || 0;
+        if (captureScrollY) { window.scrollTo(0, 0); }
+      } else {
+        if (captureScrollY) { window.scrollTo(0, captureScrollY); }
+        captureScrollY = 0;
+      }
+      $('invoice-printable').classList.toggle('capturing', on);
+      $('pdf-veil').classList.toggle('hidden', !on);
+    }
+
+    function invoiceValid(forShare) {
+      if (!lastInvoice || !lastInvoice.rows.length) {
+        toast('Add at least one item first — name, basic price and quantity.');
+        return false;
+      }
+      if (!lastInvoice.meta.cname) {
+        toast('Enter the customer name first.');
+        $('cust-name').focus();
+        return false;
+      }
+      if (lastInvoice.subtotal <= 0) {
+        toast('Enter Basic Price and Quantity for your item.');
+        return false;
+      }
+      if (forShare && !normalizeWa(lastInvoice.meta.cphone)) {
+        toast('Enter the customer WhatsApp number first (10 digits is fine).');
+        $('cust-phone').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function markInvoiceUsed() {
+      var cur = parseInt($('inv-no-input').value, 10);
+      if (!isNaN(cur) && cur > readSeq()) { writeSeq(cur); }
+    }
+
+    function setBusy(btn, busy) {
+      if (busy) { btn.setAttribute('disabled', 'disabled'); }
+      else { btn.removeAttribute('disabled'); }
+    }
+
+    /* =====================================================
+       SAVED INVOICES — a small ledger kept on this phone as
+       plain text in localStorage. Save / send / print all
+       file the invoice here automatically (same number updates
+       the same entry, never duplicates). Any entry can be
+       reopened, edited and sent again.
+    ===================================================== */
+    var HIST_KEY = 'mwb_invoice_history_v1';
+
+    function readHist() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function writeHist(arr) {
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); return true; }
+      catch (e) { return false; }
+    }
+    function upsertHist(inv) {
+      if (!inv || !inv.meta || !inv.meta.no) { return false; }
+      var arr = readHist();
+      var idx = -1;
+      for (var k = 0; k < arr.length; k++) {
+        if (arr[k].meta && arr[k].meta.no === inv.meta.no) { idx = k; break; }
+      }
+      if (idx >= 0) { arr[idx] = inv; } else { arr.unshift(inv); }
+      if (arr.length > 100) { arr.length = 100; }
+      return writeHist(arr);
+    }
+
+    function fmtDateShort(raw) {
+      if (!raw) { return '—'; }
+      var dt = new Date(raw + 'T00:00:00');
+      return isNaN(dt.getTime()) ? raw : dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function renderHist() {
+      var arr = readHist();
+      var list = $('hist-list');
+      list.innerHTML = '';
+      $('hist-count').textContent = arr.length ? '(' + arr.length + ')' : '';
+      $('hist-empty').classList.toggle('hidden', arr.length > 0);
+      $('hist-scroll').classList.toggle('hidden', arr.length === 0);
+
+      arr.forEach(function (inv) {
+        var row = el('div', 'hist-row');
+
+        var cNo = el('div');
+        cNo.appendChild(el('span', 'hist-label', 'Invoice'));
+        cNo.appendChild(el('span', 'hist-no', inv.meta.no));
+
+        var cDate = el('div');
+        cDate.appendChild(el('span', 'hist-label', 'Date'));
+        cDate.appendChild(el('span', 'hist-date', fmtDateShort(inv.meta.dateRaw)));
+
+        var cCust = el('div', 'min-w-0');
+        cCust.appendChild(el('span', 'hist-label', 'Customer'));
+        cCust.appendChild(el('span', 'hist-cust', inv.meta.cname || '—'));
+
+        var cTot = el('div');
+        cTot.appendChild(el('span', 'hist-label', 'Total'));
+        cTot.appendChild(el('span', 'hist-total', '₹ ' + inr(inv.grand)));
+
+        var cAct = el('div', 'hist-actions');
+
+        var openBtn = el('button', 'btn-mini ghost', 'Open & Edit');
+        openBtn.type = 'button';
+        openBtn.addEventListener('click', function () { loadInvoice(inv); });
+
+        var waBtn = el('button', 'btn-mini wa', 'Send');
+        waBtn.type = 'button';
+        waBtn.setAttribute('aria-label', 'Send ' + inv.meta.no + ' on WhatsApp as a text message');
+        waBtn.addEventListener('click', function () { sendHistText(inv); });
+
+        var delBtn = el('button', 'btn-mini del', 'Delete');
+        delBtn.type = 'button';
+        delBtn.setAttribute('aria-label', 'Delete saved invoice ' + inv.meta.no);
+        delBtn.addEventListener('click', function () {
+          confirmAction({
+            title: 'Delete this saved invoice?',
+            body: 'Invoice ' + inv.meta.no + ' (' + (inv.meta.cname || 'no name') + ') will be removed from this phone. This cannot be undone.',
+            confirmLabel: 'Delete Invoice',
+            danger: true
+          }).then(function (yes) {
+            if (!yes) { return; }
+            writeHist(readHist().filter(function (x) { return x.meta && x.meta.no !== inv.meta.no; }));
+            renderHist();
+            toast('Saved invoice deleted.');
+          });
+        });
+
+        cAct.appendChild(openBtn);
+        cAct.appendChild(waBtn);
+        cAct.appendChild(delBtn);
+
+        row.appendChild(cNo); row.appendChild(cDate); row.appendChild(cCust); row.appendChild(cTot); row.appendChild(cAct);
+        list.appendChild(row);
+      });
+    }
+
+    /* Tax rates for any invoice — new saves keep IGST / SGST / CGST
+       separately; older saves kept one shared rate that split by State. */
+    function taxRatesOf(m) {
+      if (m.igstRate != null || m.sgstRate != null || m.cgstRate != null) {
+        return { igst: m.igstRate || 0, sgst: m.sgstRate || 0, cgst: m.cgstRate || 0 };
+      }
+      var g = m.gstRate != null ? m.gstRate : 18;
+      var local = String(m.cstateCode || FIRM.stateCode) === FIRM.stateCode;
+      return local ? { igst: 0, sgst: g / 2, cgst: g / 2 } : { igst: g, sgst: 0, cgst: 0 };
+    }
+    /* Write a rate into one of the three tax boxes, snapping to 0 if the
+       saved value is not one of the offered choices. */
+    function setTaxSel(id, v) {
+      var sel = $(id);
+      var s = String(v);
+      if (!sel.querySelector('option[value="' + s + '"]')) { s = '0'; }
+      sel.value = s;
+    }
+
+    /* The whole bill written out as a human-readable WhatsApp message. */
+    function invoiceText(inv) {
+      var L = [];
+      L.push('*TAX INVOICE — MARUTHI WOOD BEADINGS*');
+      L.push(FIRM.tagline);
+      L.push(FIRM.address);
+      L.push('Mob: ' + FIRM.mobile + ' | GSTIN: ' + FIRM.gstin);
+      L.push('--------------------------------');
+      L.push('Invoice No: ' + inv.meta.no + '    Date: ' + fmtDDMMYYYY(inv.meta.dateRaw));
+      if (inv.meta.po) { L.push('PO No: ' + inv.meta.po); }
+      L.push('Date of Supply: ' + fmtDDMMYYYY(inv.meta.supplyRaw || inv.meta.dateRaw));
+      L.push('Place of Supply: ' + (inv.meta.place || inv.meta.cstate || FIRM.state));
+      L.push('Bill To: ' + (inv.meta.cname || '—'));
+      if (inv.meta.caddr) { L.push('Address: ' + inv.meta.caddr); }
+      if (inv.meta.cgstin) { L.push('GSTIN: ' + inv.meta.cgstin); }
+      L.push('State: ' + (inv.meta.cstate || FIRM.state) + ' (' + (inv.meta.cpin || inv.meta.cstateCode || FIRM.stateCode) + ')');
+      L.push('--------------------------------');
+      inv.rows.forEach(function (r, i) {
+        L.push((i + 1) + '. ' + r.label + ' (HSN ' + (r.hsn || FIRM.hsn) + ') — ' + inr(r.price) + ' x ' + String(r.qty) + ' = ' + inr(r.taxable));
+      });
+      L.push('--------------------------------');
+      L.push('Total Amount before Tax: ' + inr(inv.subtotal));
+      var tr = taxRatesOf(inv.meta);
+      if (inv.igst > 0) { L.push('Add: IGST (' + tr.igst + '%): ' + inr(inv.igst)); }
+      if (inv.sgst > 0) { L.push('Add: SGST (' + tr.sgst + '%): ' + inr(inv.sgst)); }
+      if (inv.cgst > 0) { L.push('Add: CGST (' + tr.cgst + '%): ' + inr(inv.cgst)); }
+      L.push('*Total Amount after Tax: Rs. ' + inr(inv.grand) + '*');
+      L.push('Amount in words: ' + numToWordsIndian(inv.grand));
+      L.push('');
+      L.push('Original for Recipient — Thank you for your order!');
+      return L.join('\n');
+    }
+
+    function sendHistText(inv) {
+      var text = invoiceText(inv);
+      var phone = normalizeWa(inv.meta.cphone);
+      if (phone) {
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        toast('WhatsApp opened with the full bill written out — just press send.');
+        return;
+      }
+      if (navigator.share) {
+        navigator.share({ title: 'Invoice ' + inv.meta.no, text: text }).catch(function () { /* share cancelled */ });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          toast('Bill copied as text — paste it into any WhatsApp chat.');
+        });
+        return;
+      }
+      toast('Add the customer\u2019s WhatsApp number to send this bill.', 4500);
+    }
+
+    /* Load a saved invoice back into the form so it can be edited
+       and re-saved under the same number (an update, not a copy). */
+    function loadInvoice(inv) {
+      var m = inv.meta || {};
+      $('inv-no-input').value = m.no || '';
+      $('inv-date-input').value = m.dateRaw || '';
+      $('inv-po-input').value = m.po || '';
+      $('inv-supply-input').value = m.supplyRaw || m.dateRaw || '';
+      $('inv-reverse-charge').value = m.rc || 'N';
+      var txr = taxRatesOf(m);
+      setTaxSel('inv-igst-rate', txr.igst);
+      setTaxSel('inv-sgst-rate', txr.sgst);
+      setTaxSel('inv-cgst-rate', txr.cgst);
+      $('inv-place-input').value = m.place || '';
+      $('cust-name').value = m.cname || '';
+      $('cust-phone').value = m.cphone || '';
+      $('cust-address').value = m.caddr || '';
+      $('cust-gstin').value = m.cgstin || '';
+      $('cust-pin').value = m.cpin || '';
+      $('cust-state').value = m.cstateCode || FIRM.stateCode;
+
+      var wrap = $('line-items');
+      wrap.innerHTML = '';
+      var rows = (inv.rows || []).filter(function (r) { return r.label || r.price || r.qty; });
+      if (!rows.length) { addRow(); }
+      rows.forEach(function (r) {
+        addRow();
+        var node = wrap.lastElementChild;
+        var sel = node.querySelector('.inv-item');
+        var custom = node.querySelector('.inv-custom');
+        var known = items.some(function (i) { return i.title === r.label; });
+        if (known) {
+          sel.value = r.label;
+        } else {
+          sel.value = '__custom';
+          custom.value = r.label || '';
+        }
+        custom.classList.toggle('hidden', known);
+        node.querySelector('.inv-hsn').value = r.hsn || HSN_DEFAULT;
+        node.querySelector('.inv-price').value = r.price ? String(r.price) : '';
+        node.querySelector('.inv-qty').value = r.qty ? String(r.qty) : '';
+      });
+
+      updateRowTotals();
+      renderInvoice();
+      switchTab('invoice', { silent: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('Invoice ' + (m.no || '') + ' opened — change anything and press “Save Invoice” to update it.');
+    }
+
+    $('inv-save').addEventListener('click', function () {
+      renderInvoice();
+      if (!invoiceValid(false)) { return; }
+      if (upsertHist(lastInvoice)) {
+        renderHist();
+        toast(lastInvoice.meta.no + ' saved on this phone — see it under “Saved Invoices”.');
+      } else {
+        toast('Could not save — this browser may be out of storage.', 5000);
+      }
+    });
+
+    $('hist-clear').addEventListener('click', function () {
+      if (!readHist().length) { toast('There are no saved invoices to clear.'); return; }
+      confirmAction({
+        title: 'Delete ALL saved invoices?',
+        body: 'Every invoice saved on this phone will be removed. This cannot be undone.',
+        confirmLabel: 'Delete All',
+        danger: true
+      }).then(function (yes) {
+        if (!yes) { return; }
+        writeHist([]);
+        renderHist();
+        toast('All saved invoices deleted.');
+      });
+    });
+
+    function shareText(inv) {
+      return [
+        'Maruthi Wood Beadings — Tax Invoice ' + inv.meta.no,
+        'Bill To: ' + inv.meta.cname,
+        'Total Amount after Tax: Rs. ' + inr(inv.grand),
+        '',
+        'The signed tax invoice PDF is attached. Thank you for your order.'
+      ].join('\n');
+    }
+
+    /* WhatsApp chat link for the customer (text summary pre-filled) */
+    function waUrl(inv) {
+      return 'https://wa.me/' + normalizeWa(inv.meta.cphone) + '?text=' + encodeURIComponent(shareText(inv));
+    }
+    function closeWaModal() { $('wa-modal').classList.add('hidden'); }
+    $('wa-close').addEventListener('click', closeWaModal);
+    $('wa-backdrop').addEventListener('click', closeWaModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('wa-modal').classList.contains('hidden')) { closeWaModal(); }
+    });
+
+    /* Print ONLY the sheet: lift it out of the app shell into <body> so the
+       print stylesheet can hide the whole portal (no blank pages), then put
+       it back. Works even if the browser never fires afterprint. */
+    function printInvoice() {
+      var printable = $('invoice-printable');
+      var parent = printable.parentNode;
+      var next = printable.nextSibling;
+      var done = false;
+      var cleanup = function () {
+        if (done) { return; }
+        done = true;
+        document.body.classList.remove('printing');
+        parent.insertBefore(printable, next);
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      document.body.appendChild(printable);
+      document.body.classList.add('printing');
+      window.print();
+      setTimeout(cleanup, 3000);
+    }
+
+    $('inv-print').addEventListener('click', function () {
+      if (!invoiceValid(false)) { return; }
+      renderInvoice();
+      if (upsertHist(lastInvoice)) { renderHist(); }
+      printInvoice();
+    });
+
+    $('inv-download').addEventListener('click', function () {
+      if (!invoiceValid(false)) { return; }
+      if (typeof html2pdf === 'undefined') {
+        toast('The PDF library has not loaded — check your internet connection and reload the page.', 5000);
+        return;
+      }
+      var btn = this;
+      setBusy(btn, true);
+      toast('Preparing PDF…', 2500);
+      captureOn(true);
+      var filename = 'Maruthi-Tax-Invoice-' + lastInvoice.meta.no + '.pdf';
+
+      /* Attempt 1: the tuned engine. Attempt 2 (only if the canvas came
+         out blank): different clone width and scale — other settings fix
+         other browsers' quirks. */
+      var attempts = [null, { windowWidth: null, scale: 1.5 }];
+      var attempt = 0;
+      function tryCapture() {
+        captureBlank = false;
+        return html2pdf().set(pdfOptions(filename, attempts[attempt]))
+          .from($('invoice-printable')).save()
+          .then(function () {
+            if (captureBlank && attempt < attempts.length - 1) {
+              attempt += 1;
+              toast('The PDF came out empty — trying a different way…', 3000);
+              return tryCapture();
+            }
+          });
+      }
+
+      tryCapture()
+        .then(function () {
+          captureOn(false);
+          setBusy(btn, false);
+          markInvoiceUsed();
+          if (upsertHist(lastInvoice)) { renderHist(); }
+          if (captureBlank) {
+            toast('This browser rendered an empty PDF. Please use the Print button and choose “Save as PDF” — that always works.', 8000);
+          } else {
+            toast('PDF downloaded and kept in “Saved Invoices”: ' + filename);
+          }
+        })
+        .catch(function () {
+          captureOn(false);
+          setBusy(btn, false);
+          toast('Could not generate the PDF — please try again.', 4500);
+        });
+    });
+
+    $('inv-share').addEventListener('click', function () {
+      if (!invoiceValid(true)) { return; }
+      if (typeof html2pdf === 'undefined') {
+        toast('The PDF library has not loaded — check your internet connection and reload the page.', 5000);
+        return;
+      }
+      var btn = this;
+      setBusy(btn, true);
+      toast('Preparing PDF for WhatsApp…', 2500);
+      captureOn(true);
+      var filename = 'Maruthi-Tax-Invoice-' + lastInvoice.meta.no + '.pdf';
+
+      var attempts = [null, { windowWidth: null, scale: 1.5 }];
+      var attempt = 0;
+      function tryCapture() {
+        captureBlank = false;
+        return html2pdf().set(pdfOptions(null, attempts[attempt]))
+          .from($('invoice-printable')).outputPdf('blob')
+          .then(function (blob) {
+            if (captureBlank && attempt < attempts.length - 1) {
+              attempt += 1;
+              toast('The PDF came out empty — trying a different way…', 3000);
+              return tryCapture();
+            }
+            return blob;
+          });
+      }
+
+      tryCapture()
+        .then(function (blob) {
+          captureOn(false);
+          if (captureBlank) {
+            setBusy(btn, false);
+            toast('This browser rendered an empty PDF. Please use the Print button, choose “Save as PDF”, then attach that file in WhatsApp.', 9000);
+            return;
+          }
+          var file;
+          try {
+            file = new File([blob], filename, { type: 'application/pdf' });
+          } catch (e) {
+            file = null;
+          }
+
+          /* Mobile: native share sheet → WhatsApp with the real PDF attached */
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            return navigator.share({
+              files: [file],
+              title: 'Maruthi Wood Beadings Tax Invoice',
+              text: shareText(lastInvoice)
+            }).then(function () {
+              setBusy(btn, false);
+              markInvoiceUsed();
+              if (upsertHist(lastInvoice)) { renderHist(); }
+              toast('Invoice handed to the share sheet — choose WhatsApp and a chat to send. A copy is kept in “Saved Invoices”.');
+            }).catch(function () {
+              setBusy(btn, false);
+            });
+          }
+
+          /* Desktop (and old phone webviews): no share sheet. WhatsApp
+             links carry text only — never the file — so download the PDF
+             here and hand over a one-tap "Open WhatsApp" button. A real
+             link tap always works: browsers block popups that fire
+             seconds after the original click. */
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+
+          setBusy(btn, false);
+          markInvoiceUsed();
+          if (upsertHist(lastInvoice)) { renderHist(); }
+
+          var opened = null;
+          try { opened = window.open(waUrl(lastInvoice), '_blank', 'noopener'); } catch (e) { opened = null; }
+          if (opened) {
+            toast('PDF downloaded — WhatsApp opened in a new tab. Attach the file there: ' + filename, 7000);
+          } else {
+            $('wa-file').textContent = filename;
+            $('wa-cust').textContent = lastInvoice.meta.cname;
+            $('wa-link').href = waUrl(lastInvoice);
+            $('wa-modal').classList.remove('hidden');
+          }
+        })
+        .catch(function () {
+          captureOn(false);
+          setBusy(btn, false);
+          toast('Could not generate the PDF — please try again.', 4500);
+        });
+    });
+
+    /* =====================================================
+       MASTER REFRESH (gallery + invoice selects)
+    ===================================================== */
+    function refreshAll() {
+      items = store.getAll();
+      renderGalleryList();
+      renderHist();
+
+      /* refresh invoice line-item selects, preserving selections */
+      var rows = document.querySelectorAll('#line-items .inv-row');
+      Array.prototype.forEach.call(rows, function (row) {
+        var sel = row.querySelector('.inv-item');
+        var keep = sel.value;
+        fillItemOptions(sel, true);
+        var custom = row.querySelector('.inv-custom');
+        custom.classList.toggle('hidden', sel.value !== '__custom');
+      });
+
+      var initiated = $('inv-no-input').value !== '';
+      if (!initiated) { initInvoice(); } else { renderInvoice(); }
+    }
+
+    store.subscribe(function () { refreshAll(); });
+
+    /* Boot */
+    if (isUnlocked()) {
+      showShell();
+    } else {
+      showLock();
+    }
+
+  })();
+  </script>
+</body>
+</html>

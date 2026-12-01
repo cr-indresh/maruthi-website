@@ -1,0 +1,11 @@
+# ============================================================
+# MARUTHI WOOD BEADINGS — crawler directives
+# The public showcase is fully indexable.
+# The Admin Portal must stay out of search results.
+# ============================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://maruthiwoodbeadings.com/sitemap.xml
