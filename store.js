@@ -32,8 +32,8 @@
   var BRAND = {
     name: 'Maruthi Wood Beadings',
     tagline: 'Architectural Wood Beadings & Custom Timber Moldings',
-    whatsapp: '919845000000',
-    phoneDisplay: '+91 98450 00000',
+    whatsapp: '918970239890',
+    phoneDisplay: '+91 89702 39890',
     email: 'info@maruthiwoodbeadings.com',
     address: 'Survey No. 12/3, 2nd Main, Peenya Industrial Area, Bengaluru — 560058, Karnataka, India',
     hours: 'Mon – Sat · 9:30 AM – 7:00 PM',
